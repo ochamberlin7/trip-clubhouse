@@ -108,6 +108,11 @@ export default function Signup() {
             disabled={loading || !firstName.trim() || !lastName.trim()}>
             {loading ? 'Creating account…' : 'Create Account'}
           </button>
+          <p style={{ fontSize: 12.5, color: 'var(--slate)', textAlign: 'center', margin: 0, lineHeight: 1.5 }}>
+            By creating an account, you agree to the{' '}
+            <Link to="/terms" style={{ color: 'var(--primary)', fontWeight: 600 }}>Terms of use</Link> and{' '}
+            <Link to="/privacy" style={{ color: 'var(--primary)', fontWeight: 600 }}>Privacy policy</Link>.
+          </p>
         </form>
         <p style={{ textAlign: 'center', fontSize: 14, color: 'var(--slate)' }}>
           Already have an account?{' '}

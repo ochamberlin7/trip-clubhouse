@@ -99,7 +99,7 @@ const s = {
   drawerFooter: { padding: '4px 18px 18px', textAlign: 'center', color: 'var(--slate)', flexShrink: 0 },
   footerRule: { width: '34px', height: '2px', background: 'var(--accent)', margin: '0 auto 10px' },
   footerBrand: { fontFamily: 'var(--font-serif)', fontSize: '15px', fontWeight: 700, color: 'var(--primary)' },
-  footerLinks: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '6px', fontSize: '12px', marginTop: '4px' },
+  footerLinks: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '6px', fontSize: '12px', marginTop: '4px' },
   footerLink: { background: 'none', border: 'none', padding: '4px 0', color: 'var(--slate)', fontSize: '12px', fontFamily: 'inherit', cursor: 'pointer' },
   iconBox: { width: '32px', height: '32px', borderRadius: 'var(--radius)', background: 'var(--paper-2)', border: '1px solid var(--line)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   itemLabel: { fontSize: '15px', fontWeight: 600, color: 'var(--ink)', display: 'block' },
@@ -3285,6 +3285,10 @@ export default function MenuDrawer({
             <button style={s.footerLink} onClick={() => setPage('app-info')}>App info</button>
             <span aria-hidden="true">·</span>
             <button style={s.footerLink} onClick={() => setPage('app-info')}>Install guide</button>
+            <span aria-hidden="true">·</span>
+            <button style={s.footerLink} onClick={() => { onClose(); navigate('/terms') }}>Terms</button>
+            <span aria-hidden="true">·</span>
+            <button style={s.footerLink} onClick={() => { onClose(); navigate('/privacy') }}>Privacy</button>
             <span aria-hidden="true">·</span>
             <span>Version {APP_VERSION.replace(/\.0$/, '')}</span>
           </div>

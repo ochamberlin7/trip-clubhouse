@@ -15,6 +15,7 @@ import TripDashboard from './pages/dashboard/TripDashboard'
 import JoinTrip from './pages/JoinTrip'
 import ProfilePage from './pages/ProfilePage'
 import AppShell from './components/layout/AppShell'
+import LegalPage from './pages/legal/LegalPage'
 
 export default function App() {
   return (
@@ -28,6 +29,8 @@ export default function App() {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/invite/:token" element={<InviteAccept />} />
             <Route path="/join/:inviteToken" element={<JoinTrip />} />
+            <Route path="/terms" element={<LegalPage doc="terms" />} />
+            <Route path="/privacy" element={<LegalPage doc="privacy" />} />
             <Route element={<AppShell />}>
               <Route path="/groups" element={<GroupSelector />} />
               <Route path="/home" element={<HomePage />} />
