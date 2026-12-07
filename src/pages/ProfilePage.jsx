@@ -15,6 +15,7 @@ import { rowUI, Disclosure, SaveLink, Toggle } from '../components/DisclosureRow
 import { ProfileBadge } from '../components/ProfileAvatar'
 import { useAvatarPicker } from '../components/useAvatarPicker'
 import Button from '../components/ui/Button'
+import LegalLinks from '../components/ui/LegalLinks'
 import { deleteMyAccount, isDeleteConfirmed, DELETE_CONFIRM_WORD } from '../lib/deleteAccount'
 import { isPushSupported, pushPermission, enablePush, disablePush, hasActiveSubscription, markPromptDismissed, clearPromptDismissed } from '../lib/push'
 
@@ -358,6 +359,7 @@ export default function ProfilePage() {
         <div style={rowUI.dangerWrap}>
           <button style={rowUI.dangerBtn} onClick={handleSignOut}>Sign out</button>
         </div>
+        <LegalLinks />
       </div>
     </div>
   )

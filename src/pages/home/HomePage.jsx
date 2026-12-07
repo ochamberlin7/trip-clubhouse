@@ -10,6 +10,7 @@ import { useMyCareer } from '../../lib/useMyCareer'
 import { bestBadges } from '../../lib/badges'
 import BadgeMedallion from '../../components/BadgeMedallion'
 import Icon from '../../components/ui/Icon'
+import LegalLinks from '../../components/ui/LegalLinks'
 import { getTripPhase } from '../../lib/scoring'
 import { inviteTokenFrom } from '../../lib/inviteMatch'
 
@@ -331,6 +332,7 @@ export default function HomePage() {
             Deleted trips ({deleted.length})
           </button>
         )}
+        <LegalLinks />
       </div>
 
       {notice && createPortal(
