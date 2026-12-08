@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { authRedirectTarget } from '../../lib/loginLanding'
+import { authRedirectTarget, signupInviteCode } from '../../lib/loginLanding'
 
 // Display-only formatter: a 10-digit number becomes (xxx) xxx-xxxx; anything else
 // (e.g. an international number) is left untouched. The submitted value is always
@@ -32,6 +32,23 @@ export default function Signup() {
   const target = safeRedirect || '/groups'
   const loginTo = safeRedirect ? `/login?redirect=${encodeURIComponent(safeRedirect)}` : '/login'
 
+  // Invite-only for now (migration 20260687): a new account needs an invite code,
+  // from a trip link, a group link or a member's personal link (?code=). The
+  // database enforces it; this check just shows the right screen up front.
+  const inviteCode = signupInviteCode({ code: searchParams.get('code'), redirect: searchParams.get('redirect'), invite: searchParams.get('invite') })
+  const [inviteState, setInviteState] = useState(inviteCode ? 'checking' : 'none') // checking | ok | none
+  useEffect(() => {
+    if (!inviteCode) return
+    let live = true
+    supabase.rpc('is_valid_signup_invite', { p_code: inviteCode }).then(({ data, error }) => {
+      if (!live) return
+      // If the check itself fails (e.g. offline), show the form; the database
+      // still refuses a bad code on submit.
+      setInviteState(error || data ? 'ok' : 'none')
+    })
+    return () => { live = false }
+  }, [inviteCode])
+
   // Navigate only once auth is confirmed in context — so we land back on
   // /join/:token with `user` already set (JoinTrip won't bounce to login). Also
   // redirects an already-signed-in visitor away from signup.
@@ -51,10 +68,14 @@ export default function Signup() {
       // phone is carried in user_metadata so JoinTrip can store it on the profile
       // and use it to match the invitee against the trip's guest list. Stored as
       // raw digits (any display formatting is stripped) for consistent matching.
-      options: { data: { display_name: displayName, phone: phone.replace(/\D/g, '') } }
+      options: { data: { display_name: displayName, phone: phone.replace(/\D/g, ''), invite_code: inviteCode } }
     })
     if (error) {
-      setError(error.message)
+      // The invite gate raises inside the database; Supabase reports that as a
+      // generic "Database error saving new user".
+      const gated = /invite_required|database error saving new user/i.test(error.message || '')
+      if (gated) setInviteState('none')
+      setError(gated ? null : error.message)
       setLoading(false)
       return
     }
@@ -65,6 +86,28 @@ export default function Signup() {
       setError('Account created. Check your email to confirm, then sign in.')
       setLoading(false)
     }
+  }
+
+  if (inviteState !== 'ok') {
+    return (
+      <div className="auth-page">
+        <div className="auth-card">
+          <div>
+            <p className="auth-brand">Trip Clubhouse</p>
+            <h2>{inviteState === 'checking' ? 'Checking your invite' : 'Invite only for now'}</h2>
+          </div>
+          {inviteState === 'none' && (
+            <p style={{ fontSize: 14.5, color: 'var(--ink-2)', lineHeight: 1.5, margin: 0 }}>
+              Trip Clubhouse is invite only while we test it. Ask someone who is already on it to send you their invite link, then open that link to create your account.
+            </p>
+          )}
+          <p style={{ textAlign: 'center', fontSize: 14, color: 'var(--slate)' }}>
+            Already have an account?{' '}
+            <Link to={loginTo} style={{ color: 'var(--primary)', fontWeight: 600 }}>Sign in</Link>
+          </p>
+        </div>
+      </div>
+    )
   }
 
   return (

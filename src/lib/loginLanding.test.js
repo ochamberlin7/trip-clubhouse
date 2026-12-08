@@ -1,7 +1,7 @@
 // Where login / signup lands. Run: `npm test`.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { safeRedirect, authRedirectTarget, postLoginDestination } from './loginLanding.js'
+import { safeRedirect, authRedirectTarget, postLoginDestination, signupInviteCode } from './loginLanding.js'
 
 const at = iso => new Date(`${iso}T19:00:00Z`) // noon in Phoenix
 const trip = (id, start, end) => ({ id, start_date: start, end_date: end, time_zone: 'America/Phoenix' })
@@ -49,4 +49,22 @@ test('redirects to other sites are ignored', () => {
   assert.equal(authRedirectTarget({ redirect: '//evil.com' }), null)
   assert.equal(authRedirectTarget({ invite: '../x' }), null)
   assert.equal(safeRedirect('/home'), '/home')
+})
+
+test('sign-up invite code: personal ?code= wins', () => {
+  assert.equal(signupInviteCode({ code: 'abc123def456', redirect: '/join/xyz' }), 'abc123def456')
+})
+
+test('sign-up invite code: from a trip or group invite redirect', () => {
+  const t = '3f2a1b4c-0000-4000-8000-1234567890ab'
+  assert.equal(signupInviteCode({ redirect: `/join/${t}` }), t)
+  assert.equal(signupInviteCode({ redirect: `/invite/${t}` }), t)
+  assert.equal(signupInviteCode({ invite: t }), t)
+})
+
+test('sign-up invite code: none without an invite', () => {
+  assert.equal(signupInviteCode({}), null)
+  assert.equal(signupInviteCode({ redirect: '/home' }), null)
+  assert.equal(signupInviteCode({ redirect: '//evil.com/join/x' }), null)
+  assert.equal(signupInviteCode({ code: 'bad code!' }), null)
 })

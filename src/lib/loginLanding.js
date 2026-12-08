@@ -29,3 +29,15 @@ export function postLoginDestination({ trips = [], now = new Date() } = {}) {
   const trip = landingTrip(trips, now)
   return trip ? { path: '/dashboard', tripId: trip.id } : { path: '/home', tripId: null }
 }
+
+// Invite-only sign-up (migration 20260687): the invite code a sign-up carries.
+// An explicit ?code= (a member's personal invite link) wins; otherwise the token in
+// the invite the visitor is following: ?redirect=/join/<token> (trip link) or
+// /invite/<token> (group link), or the older ?invite=<token>. null → no invite.
+export function signupInviteCode({ code, redirect, invite } = {}) {
+  const clean = v => (typeof v === 'string' && /^[A-Za-z0-9_-]+$/.test(v.trim()) ? v.trim() : null)
+  if (clean(code)) return clean(code)
+  const target = authRedirectTarget({ redirect, invite })
+  const m = target && target.match(/^\/(?:join|invite)\/([A-Za-z0-9_-]+)\/?(?:[?#].*)?$/)
+  return m ? m[1] : null
+}

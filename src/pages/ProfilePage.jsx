@@ -50,6 +50,48 @@ const hdr = {
   photoErr: { fontSize: 12, color: 'var(--bad)', textAlign: 'center' },
 }
 
+// Invite-only sign-up (migration 20260687): every member has a personal invite
+// link. Whoever opens it can create an account; the code is made on first open.
+function InviteFriendBody() {
+  const [url, setUrl] = useState(null)
+  const [err, setErr] = useState(null)
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    let live = true
+    supabase.rpc('my_invite_code').then(({ data, error }) => {
+      if (!live) return
+      if (error || !data) setErr("Couldn't load your invite link. Check your connection and try again.")
+      else setUrl(`${window.location.origin}/signup?code=${data}`)
+    })
+    return () => { live = false }
+  }, [])
+  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
+  async function copy() {
+    try { await navigator.clipboard.writeText(url) } catch { /* ignore */ }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+  async function share() {
+    try { await navigator.share({ title: 'Trip Clubhouse', text: 'Join me on Trip Clubhouse:', url }) } catch { /* cancelled */ }
+  }
+  return (
+    <>
+      <div style={rowUI.note}>Trip Clubhouse is invite only for now. Anyone who opens your link can create an account and start or join a trip.</div>
+      {err && <div style={rowUI.err}>{err}</div>}
+      {url && (
+        <>
+          <input style={{ ...rowUI.input, marginTop: 10 }} value={url.replace(/^https?:\/\//, '')} readOnly aria-label="Your invite link" onFocus={e => e.target.select()} />
+          <div style={rowUI.saveRow}>
+            {canShare && <Button variant="secondary" size="sm" icon="share" onClick={share}>Share</Button>}
+            <Button variant="primary" size="sm" icon="link" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</Button>
+          </div>
+        </>
+      )}
+      {!url && !err && <div style={rowUI.note}>Loading your link…</div>}
+    </>
+  )
+}
+
 export default function ProfilePage() {
   const { user } = useAuth()
   const { activeTrip } = useGroup()
@@ -209,7 +251,7 @@ export default function ProfilePage() {
   }
 
   // Delete account: type the confirm word, then one RPC does it all (see
-  // lib/deleteAccount.js and migration 20260686 for what goes and what stays).
+  // lib/deleteAccount.js and migration 20260687 for what goes and what stays).
   const [deleteTyped, setDeleteTyped] = useState('')
   const [deleteState, setDeleteState] = useState({ busy: false, err: '' })
   async function handleDeleteAccount() {
@@ -307,6 +349,10 @@ export default function ProfilePage() {
             {pwState.ok && <div style={{ ...rowUI.ok, marginTop: 8 }}>{pwState.ok}</div>}
             <SaveLink onClick={async () => { if (await changePassword()) close() }} saving={pwState.saving} saved={false} error={pwState.err} label="Update password" />
           </>)}
+        </Disclosure>
+
+        <Disclosure label="Invite a friend" value="Share your link">
+          <InviteFriendBody />
         </Disclosure>
 
         <Disclosure label="Notifications" value={!pushSupported ? 'Unavailable' : pushOn ? 'On' : 'Off'}>
