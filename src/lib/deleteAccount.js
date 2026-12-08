@@ -1,5 +1,5 @@
 // Deleting your own account. The database does the real work in one transaction
-// (RPC delete_my_account, migration 20260687): the login, profile, memberships,
+// (RPC delete_my_account, migration 20260686): the login, profile, memberships,
 // commissioner rows, push subscriptions and chat messages go; trips that haven't
 // started get an empty Player TBD spot; trips that have started keep the player's
 // name, handicap and scores so everyone else's standings and stats don't change.
