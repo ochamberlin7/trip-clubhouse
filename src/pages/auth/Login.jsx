@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { authRedirectTarget } from '../../lib/loginLanding'
 import Icon from '../../components/ui/Icon'
+import LegalLinks from '../../components/ui/LegalLinks'
+import VideoDialog from '../../components/ui/VideoDialog'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -11,6 +13,8 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const closeAbout = useCallback(() => setAboutOpen(false), [])
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { user, loading: authLoading } = useAuth()
@@ -100,6 +104,14 @@ export default function Login() {
           </Link>
         </div>
       </div>
+      <LegalLinks onAbout={() => setAboutOpen(true)} style={{ paddingBottom: 0 }} />
+      <VideoDialog
+        open={aboutOpen}
+        onClose={closeAbout}
+        src="/demo/trip-clubhouse-demo.mp4"
+        poster="/demo/trip-clubhouse-demo.jpg"
+        title="Trip Clubhouse demo video"
+      />
     </div>
   )
 }

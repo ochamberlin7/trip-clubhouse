@@ -74,6 +74,7 @@ Nothing user-readable below 10.5px. Numbers that sit in a column get
 | `--card-radius` | 4px |
 | `--shadow-card` | none. Cards are separated by `--line`, not by shadow |
 | `--shadow-pop` | soft shadow, menus and sheets only |
+| `--scrim` | dark ink wash behind a full-screen dialog (`VideoDialog`) |
 
 Spacing steps: 4, 8, 12, 16, 24. Page gutter 16px (`.dashboard-content`, `.x-content`).
 Gap between cards 12px. Row padding 11–12px vertical, 14px horizontal.
@@ -96,7 +97,8 @@ component rather than styling around it.
 | `StatusTag` | Chips: live, final, tournament, practice, locked, warn, bad | `tone`, `icon` |
 | `EmptyState` | Empty or failed-load state with title, explanation and optional action | `tone="error"` |
 | `Switch` | Toggle with a visible label | |
-| `LegalLinks` | Quiet Terms of use and Privacy policy links at the foot of Profile and Your clubhouse | |
+| `LegalLinks` | Quiet Terms of use and Privacy policy links at the foot of Profile, Your clubhouse and Login | `onAbout` adds an About link at the front |
+| `VideoDialog` | A video over the page on the `--scrim`, 16:9, with a Close button; Escape or a tap outside closes it. Login's About opens the demo video | |
 | `HomeCard` (`src/components/homeCard.jsx`) | The Home-tab widget shell. Same look as `Card`; kept for existing widgets | |
 | `TeeTimeCell` (`src/components/TeeTimeCell.jsx`) | One pairing's tee time: serif time in green (or TBD), tap opens the hour / minute / AM-PM picker for a commissioner. Used by the Tee times tab and Schedule and courses; slot count from `teeSlotCount` in `src/lib/teeTimes.js` | `size`: lg (Tee times tab), sm (Schedule round card) |
 
