@@ -4,6 +4,12 @@ import { useAuth } from '../../context/AuthContext'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { authRedirectTarget, signupInviteCode } from '../../lib/loginLanding'
 
+// Invite-only sign-up switch (migration 20260687). Off while invite links are being
+// fixed (2026-12-09): the form always shows, and an invite code in the link is still
+// passed along. Set to true to bring the "Invite only for now" screen back; the
+// database trigger is turned off and on separately (migration 20260688).
+const INVITE_ONLY = false
+
 // Display-only formatter: a 10-digit number becomes (xxx) xxx-xxxx; anything else
 // (e.g. an international number) is left untouched. The submitted value is always
 // raw digits regardless of this.
@@ -73,7 +79,7 @@ export default function Signup() {
     if (error) {
       // The invite gate raises inside the database; Supabase reports that as a
       // generic "Database error saving new user".
-      const gated = /invite_required|database error saving new user/i.test(error.message || '')
+      const gated = INVITE_ONLY && /invite_required|database error saving new user/i.test(error.message || '')
       if (gated) setInviteState('none')
       setError(gated ? null : error.message)
       setLoading(false)
@@ -88,7 +94,7 @@ export default function Signup() {
     }
   }
 
-  if (inviteState !== 'ok') {
+  if (INVITE_ONLY && inviteState !== 'ok') {
     return (
       <div className="auth-page">
         <div className="auth-card">
