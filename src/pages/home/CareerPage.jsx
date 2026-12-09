@@ -12,6 +12,7 @@ import { ScrollLineChart, ScoreMixBars, VsParDots } from './statCharts'
 import { niceScale } from '../../lib/chartScale'
 import { GroupStatsView } from './GroupStatsPage'
 import { useGroupStats } from '../../lib/useGroupStats'
+import { useTopColor } from '../../lib/useTopColor'
 
 // Career page (opened from the Career title on Home): one player's numbers across
 // every trip. Layout "B" (Owen, 2026-10-30): totals on top, then three tabs —
@@ -379,6 +380,7 @@ function initialView() {
 
 export default function CareerPage() {
   const { user } = useAuth()
+  useTopColor('--primary') // green masthead: match the iOS status-bar fade
   const navigate = useNavigate()
   const [view, setViewState] = useState(initialView)
   const setView = v => { setViewState(v); try { localStorage.setItem(VIEW_KEY, v) } catch { /* private mode */ } }

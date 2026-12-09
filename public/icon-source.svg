@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <!-- Trip Clubhouse app icon (Letterpress Green): white serif "TC" monogram on bottle
-       green, a short brass rule beneath, rounded square (radius 112 ≈ 22%). No transparency. -->
-  <rect width="512" height="512" rx="112" ry="112" fill="#1F4D3A"/>
+       green, a short brass rule beneath. A full square with no transparency: iOS and
+       Android round the corners themselves, and iMessage link previews show any
+       transparent corner as white. -->
+  <rect width="512" height="512" fill="#1F4D3A"/>
   <text x="256" y="238" fill="#FFFFFF"
         font-family="Lora, Georgia, 'Times New Roman', serif"
         font-weight="700" font-size="232"
