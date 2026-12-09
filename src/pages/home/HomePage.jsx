@@ -13,6 +13,7 @@ import Icon from '../../components/ui/Icon'
 import LegalLinks from '../../components/ui/LegalLinks'
 import { getTripPhase } from '../../lib/scoring'
 import { inviteTokenFrom } from '../../lib/inviteMatch'
+import { useTopColor } from '../../lib/useTopColor'
 
 // Player home page ("your clubhouse"): the next trip's countdown, quick actions,
 // your trips (active/upcoming, then past), career stats across trips, and a
@@ -157,6 +158,7 @@ function JoinTripModal({ onClose, onJoin }) {
 
 export default function HomePage() {
   const { user } = useAuth()
+  useTopColor('--primary') // green masthead: match the iOS status-bar fade
   const { switchTrip, restoreTrip, unreadTripIds } = useGroup()
   const navigate = useNavigate()
   // Trips, career totals and badges — shared loader with the Trophy Room.
