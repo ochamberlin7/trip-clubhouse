@@ -375,7 +375,7 @@ export default function HomePage() {
             Deleted trips ({deleted.length})
           </button>
         )}
-        <LegalLinks />
+        <LegalLinks onTips={() => setWelcomeOpen(true)} />
       </div>
 
       {notice && createPortal(
