@@ -52,19 +52,18 @@ function MessagesArt() {
 }
 
 function TripArt() {
-  const days = [['Thu', true], ['Fri', true], ['Sat', false], ['Sun', false]]
   return (
     <div className="ds-tips-trip" aria-hidden="true">
       <div className="ds-tips-trip-h">
-        <div className="ds-tips-trip-eb">Your trip</div>
+        <div className="ds-tips-trip-eb">TripClubhouse</div>
         <div className="ds-tips-trip-t">Pinehurst 2027</div>
-        <span className="ds-tips-trip-tag">Commissioner</span>
+        <div className="ds-tips-trip-dates">Mar 4 to Mar 7, 2027</div>
+        <div className="ds-tips-trip-rule" />
       </div>
-      <div className="ds-tips-strip">
-        {days.map(([d, f]) => <div key={d} className="ds-tips-day"><i className={f ? 'f' : ''} />{d}</div>)}
+      <div className="ds-tips-count">
+        <div className="ds-tips-count-n">64</div>
+        <div className="ds-tips-count-l">Days until the trip</div>
       </div>
-      <div className="ds-tips-trip-row">Courses<b>4</b></div>
-      <div className="ds-tips-trip-row">Players<b>8 of 12</b></div>
     </div>
   )
 }
@@ -134,8 +133,7 @@ const CARDS = {
     title: 'Got a trip link?',
     art: () => <MessagesArt />,
     body: () => (<>
-      <p>Your commissioner sends one for each trip. Tap it and you're on the roster.</p>
-      <p>Lost it? Tap <b>Join a trip</b> on Your clubhouse and paste the link.</p>
+      <p>Your commissioner sends one for each trip. Tap it, or tap <b>Join a trip</b> on Your clubhouse and paste the link, and you're on the roster.</p>
     </>),
   },
   start: {

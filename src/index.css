@@ -791,19 +791,16 @@ button.ds-row:active { background: var(--paper-2); }
 .ds-tips-msgbar span:first-child { width: 18px; height: 18px; border-radius: 50%; background: var(--msg-in); color: var(--msg-meta); display: flex; align-items: center; justify-content: center; }
 .ds-tips-msgbar span:last-child { flex: 1; border: 1px solid var(--line); border-radius: 12px; font-size: 10px; color: var(--msg-meta); padding: 3px 8px; }
 
-/* Card 3 picture: a new trip with you as commissioner */
-.ds-tips-trip { width: 214px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.ds-tips-trip-h { background: var(--primary); padding: 9px 12px 10px; position: relative; }
-.ds-tips-trip-eb { font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-primary-soft); font-weight: 700; }
-.ds-tips-trip-t { font-family: var(--font-serif); color: var(--paper); font-weight: 700; font-size: 15px; margin-top: 1px; }
-.ds-tips-trip-tag { position: absolute; top: 9px; right: 10px; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--accent-tint); color: var(--accent-ink); border-radius: var(--radius-sm); padding: 2px 5px; }
-.ds-tips-strip { display: flex; justify-content: space-between; position: relative; padding: 10px 16px 8px; }
-.ds-tips-strip::before { content: ''; position: absolute; left: 22px; right: 22px; top: 15px; height: 1.5px; background: var(--line); }
-.ds-tips-day { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; color: var(--slate); font-weight: 600; }
-.ds-tips-day i { width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--primary); display: block; }
-.ds-tips-day i.f { background: var(--primary); }
-.ds-tips-trip-row { display: flex; align-items: center; border-top: 1px solid var(--line-soft); padding: 6px 12px; font-size: 10.5px; color: var(--ink-2); }
-.ds-tips-trip-row b { margin-left: auto; font-family: var(--font-serif); color: var(--primary); font-size: 11.5px; }
+/* Card 3 picture: a new trip's Home banner, counting down */
+.ds-tips-trip { width: 214px; background: var(--stone); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ds-tips-trip-h { background: var(--paper); padding: 9px 12px 9px; text-align: center; border-bottom: 1px solid var(--line); }
+.ds-tips-trip-eb { font-size: 7.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); font-weight: 700; }
+.ds-tips-trip-t { font-family: var(--font-serif); color: var(--primary); font-weight: 700; font-size: 17px; line-height: 1.15; margin-top: 2px; }
+.ds-tips-trip-dates { font-size: 9px; color: var(--slate); margin-top: 2px; }
+.ds-tips-trip-rule { width: 20px; height: 1.5px; background: var(--accent); margin: 5px auto 0; }
+.ds-tips-count { margin: 8px; background: var(--primary); border-radius: var(--radius-sm); padding: 9px 0 8px; text-align: center; }
+.ds-tips-count-n { font-family: var(--font-serif); color: var(--paper); font-weight: 700; font-size: 30px; line-height: 1; }
+.ds-tips-count-l { font-size: 7.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--on-primary); font-weight: 700; margin-top: 5px; }
 
 /* Card 4 picture */
 .ds-tips-crew { position: relative; color: var(--primary); }
