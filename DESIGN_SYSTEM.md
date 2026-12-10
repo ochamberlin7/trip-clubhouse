@@ -75,6 +75,7 @@ Nothing user-readable below 10.5px. Numbers that sit in a column get
 | `--shadow-card` | none. Cards are separated by `--line`, not by shadow |
 | `--shadow-pop` | soft shadow, menus and sheets only |
 | `--scrim` | dark ink wash behind a full-screen dialog (`VideoDialog`) |
+| `--msg-in` / `--msg-out` / `--msg-meta` | Messages gray, blue and timestamp gray. Only inside the welcome tips' trip-link picture, never for UI |
 
 Top of the screen: pad headers with `var(--safe-top)` (the status-bar inset plus 32px on phones), never the bare `env(safe-area-inset-top)`, so titles and buttons sit clear of the iOS 26 frosted fade under the clock.
 
@@ -247,6 +248,10 @@ must add no new errors.
    component to `src/components/ui/` with a one-line entry in the component table.
 3. Keep the addition generic (a variant, not a screen-specific special case).
 4. Note it in BACKLOG.md under the design-system entry.
+
+### Welcome tips
+
+`components/WelcomeTips.jsx` (`.ds-tips-*` in index.css): a card over Your clubhouse with a picture panel, serif title, brass rule, body, dots and Next / Skip; the last card ends with a primary and a secondary button. Shown once to new accounts (`lib/welcomeTips.js`), and from Profile > Welcome tips. Pictures are drawn with tokens, not images, except the app icon.
 
 ### Tap feedback
 - `.press` on any tappable control styled inline: no double-tap zoom wait, no text selection on fast taps, and a 0.96 scale while pressed. `.press-step` also darkens a stepper's fill to `--line` while held. Score entry steppers act on touch-down (`StepButton` in `ScoringTab.jsx`).

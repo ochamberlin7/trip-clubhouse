@@ -3,7 +3,7 @@
 //      → back to that invite, which takes them into the trip.
 //   2. Otherwise → the trip that's inside its landing window (landingTrip:
 //      the day before → the day after, trip-local dates), if any.
-//   3. Otherwise → Trip Clubhouse Home (/home). Never the trip wizard.
+//   3. Otherwise → TripClubhouse Home (/home). Never the trip wizard.
 import { landingTrip } from './scoring.js'
 
 // An internal path only: "/x" yes; "//evil.com", "/\evil.com", "https://…" no.

@@ -31,7 +31,7 @@ export const TIER_NAMES = ['Bronze', 'Silver', 'Gold']
 
 // mark: the short label on the medallion. tiers: milestone thresholds (bronze, silver, gold).
 export const BADGES = [
-  { id: 'joined', group: 'journey', name: 'Joined the Club', mark: 'JC', desc: 'Join Trip Clubhouse.' },
+  { id: 'joined', group: 'journey', name: 'Joined the Club', mark: 'JC', desc: 'Join TripClubhouse.' },
   { id: 'tee_time', group: 'journey', name: 'Tee Time', mark: 'TT', desc: 'Join your first trip.' },
   { id: 'commissioner', group: 'journey', name: 'Commissioner', mark: 'CM', desc: 'Create your first trip.' },
   { id: 'first_trip', group: 'journey', name: 'First Trip', mark: '1st', desc: 'Finish your first trip.' },

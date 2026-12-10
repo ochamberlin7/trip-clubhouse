@@ -1,4 +1,4 @@
-// Shared best-ball / net scoring logic for the Trip Clubhouse dashboard widgets.
+// Shared best-ball / net scoring logic for the TripClubhouse dashboard widgets.
 //
 // Live schema (verified against Supabase):
 //   scores        : round_id, hole_number, trip_player_id, gross_score

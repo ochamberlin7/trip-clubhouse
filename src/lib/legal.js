@@ -8,18 +8,18 @@ export const LEGAL_UPDATED = 'Dec 6, 2026'
 export const TERMS = {
   title: 'Terms of use',
   updated: LEGAL_UPDATED,
-  intro: 'These terms cover your use of Trip Clubhouse, the app for running golf trips: schedules, pairings, tee times, live scoring, standings, stats and Trash talk. By creating an account or using the app, you agree to them. If you don\'t agree, please don\'t use the app.',
+  intro: 'These terms cover your use of TripClubhouse, the app for running golf trips: schedules, pairings, tee times, live scoring, standings, stats and Trash talk. By creating an account or using the app, you agree to them. If you don\'t agree, please don\'t use the app.',
   sections: [
     {
       heading: 'Who we are',
       body: [
-        'Trip Clubhouse is an independent app run by its developer ("we", "us"). It is not affiliated with any golf course, the USGA, the R&A or any handicap service.',
+        'TripClubhouse is an independent app run by its developer ("we", "us"). It is not affiliated with any golf course, the USGA, the R&A or any handicap service.',
       ],
     },
     {
       heading: 'Testing period',
       body: [
-        'Trip Clubhouse is in an early test. Features may change, move or be removed, and the app may be unavailable at times. We may need to reset or correct data while we fix problems. We will try to tell you first when that affects your trips.',
+        'TripClubhouse is in an early test. Features may change, move or be removed, and the app may be unavailable at times. We may need to reset or correct data while we fix problems. We will try to tell you first when that affects your trips.',
       ],
     },
     {
@@ -44,7 +44,7 @@ export const TERMS = {
     {
       heading: 'Money and side games',
       body: [
-        'The app can show a purse or other amounts your group agrees on. Trip Clubhouse only does the arithmetic. It does not hold, collect, send or pay out money, and it is not a gambling or betting service. Any money that changes hands is between the players, and you are responsible for following the laws where you play.',
+        'The app can show a purse or other amounts your group agrees on. TripClubhouse only does the arithmetic. It does not hold, collect, send or pay out money, and it is not a gambling or betting service. Any money that changes hands is between the players, and you are responsible for following the laws where you play.',
       ],
     },
     {
@@ -109,7 +109,7 @@ export const TERMS = {
 export const PRIVACY = {
   title: 'Privacy policy',
   updated: LEGAL_UPDATED,
-  intro: 'This policy explains what Trip Clubhouse collects, why, who can see it, and how to delete it. We collect only what the app needs to run your golf trips. We don\'t sell your information or show ads.',
+  intro: 'This policy explains what TripClubhouse collects, why, who can see it, and how to delete it. We collect only what the app needs to run your golf trips. We don\'t sell your information or show ads.',
   sections: [
     {
       heading: 'What we collect',
@@ -189,7 +189,7 @@ export const PRIVACY = {
     {
       heading: 'Children',
       body: [
-        'Trip Clubhouse is for adults. We don\'t knowingly collect information from anyone under 18. If you think a child has created an account, tell us and we will delete it.',
+        'TripClubhouse is for adults. We don\'t knowingly collect information from anyone under 18. If you think a child has created an account, tell us and we will delete it.',
       ],
     },
     {

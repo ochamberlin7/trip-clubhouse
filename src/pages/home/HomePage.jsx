@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useGroup } from '../../context/GroupContext'
 import ProfileAvatar from '../../components/ProfileAvatar'
@@ -15,6 +15,8 @@ import LegalLinks from '../../components/ui/LegalLinks'
 import { getTripPhase } from '../../lib/scoring'
 import { inviteTokenFrom } from '../../lib/inviteMatch'
 import { useTopColor } from '../../lib/useTopColor'
+import WelcomeTips from '../../components/WelcomeTips'
+import { shouldShowWelcome, WELCOME_SEEN_KEY } from '../../lib/welcomeTips'
 
 // Player home page ("your clubhouse"): the next trip's countdown, quick actions,
 // your trips (active/upcoming, then past), career stats across trips, and a
@@ -32,7 +34,7 @@ const BORDER = 'var(--line)'
 // "2A" title font, "2C" gold); light page below in the trip wizard's editorial
 // style (serif names, small-caps labels, hairlines, square corners).
 const GOLD = 'var(--accent)'        // masthead rule, profile-photo ring
-const GOLD_TEXT = 'var(--accent-soft)'   // "Trip Clubhouse" on navy
+const GOLD_TEXT = 'var(--accent-soft)'   // "TripClubhouse" on navy
 const SERIF = 'var(--font-serif)'
 const CAPS = { fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase' }
 
@@ -98,7 +100,7 @@ function SectionHead({ children, style, onClick }) {
   return <h2 style={{ ...h.sec, ...style }}><span style={h.secRule} />{title}<span style={h.secRule} /></h2>
 }
 
-const INVITE_MESSAGE = 'Join me on Trip Clubhouse to run your golf trip: pairings, live scores, leaderboards and the trash talk.'
+const INVITE_MESSAGE = 'Join me on TripClubhouse to run your golf trip: pairings, live scores, leaderboards and the trash talk.'
 const APP_URL = 'https://thetripclubhouse.com'
 
 function fmtRange(t) {
@@ -164,6 +166,18 @@ export default function HomePage() {
   useTopColor('--primary') // green masthead: match the iOS status-bar fade
   const { switchTrip, restoreTrip, unreadTripIds } = useGroup()
   const navigate = useNavigate()
+  const location = useLocation()
+  // Welcome tips: once for a new account (saved in its auth metadata so a new phone
+  // doesn't bring them back), or on request from Profile > Show welcome tips.
+  const [welcomeOpen, setWelcomeOpen] = useState(() => !!location.state?.welcome || shouldShowWelcome(user))
+  useEffect(() => {
+    if (!welcomeOpen || user?.user_metadata?.[WELCOME_SEEN_KEY]) return
+    supabase.auth.updateUser({ data: { [WELCOME_SEEN_KEY]: new Date().toISOString() } }).catch(() => {})
+  }, [welcomeOpen]) // eslint-disable-line react-hooks/exhaustive-deps
+  function closeWelcome() {
+    setWelcomeOpen(false)
+    if (location.state?.welcome) navigate(location.pathname, { replace: true, state: null })
+  }
   // Trips, career totals and badges — shared loader with the Trophy Room.
   const { trips, deleted, career, badges, finishes, reload } = useMyCareer(user?.id)
   const [showAllPast, setShowAllPast] = useState(false)
@@ -201,7 +215,7 @@ export default function HomePage() {
       return
     }
     if (navigator.share) {
-      try { await navigator.share({ title: 'Trip Clubhouse', text: INVITE_MESSAGE, url }) } catch { /* cancelled */ }
+      try { await navigator.share({ title: 'TripClubhouse', text: INVITE_MESSAGE, url }) } catch { /* cancelled */ }
       return
     }
     try { await navigator.clipboard.writeText(`${INVITE_MESSAGE} ${url}`) } catch { /* ignore */ }
@@ -263,7 +277,7 @@ export default function HomePage() {
         <button type="button" className="press" style={h.profileBtn} onClick={() => navigate('/profile', { state: { from: '/home' } })} aria-label="Profile" title="Profile">
           <Icon name="user" size={26} />
         </button>
-        <h1 style={h.brand}>Trip Clubhouse</h1>
+        <h1 style={h.brand}>TripClubhouse</h1>
         <ProfileAvatar style={h.avatar} />
         {displayName && <p style={h.who}>{displayName}</p>}
         <div style={h.goldRule} />
@@ -416,6 +430,7 @@ export default function HomePage() {
       )}
 
       {joining && <JoinTripModal onClose={() => setJoining(false)} onJoin={token => { setJoining(false); navigate(`/join/${token}`) }} />}
+      {welcomeOpen && <WelcomeTips onClose={closeWelcome} onStartTrip={() => { setWelcomeOpen(false); navigate('/onboarding/trip') }} />}
     </div>
   )
 }

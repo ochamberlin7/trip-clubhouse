@@ -32,7 +32,7 @@ export default function LegalPage({ doc }) {
 
   return (
     <div style={s.page}>
-      <PageHeader eyebrow="Trip Clubhouse" title={d.title} onBack={onBack} />
+      <PageHeader eyebrow="TripClubhouse" title={d.title} onBack={onBack} />
       <main style={s.content}>
         <p style={s.updated}>Last updated {d.updated}</p>
         <div className="ds-card">

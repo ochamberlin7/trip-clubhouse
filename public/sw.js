@@ -1,4 +1,4 @@
-/* Trip Clubhouse — service worker: push notifications + open-with-no-signal.
+/* TripClubhouse — service worker: push notifications + open-with-no-signal.
  *
  * Push: receives Web Push and drives the app badge (unchanged; see below).
  *
@@ -16,7 +16,7 @@
  *
  * Push payload shape (from netlify/functions/chat-notify.js):
  *   { title, body, badge, url, tag }
- * title = sender's name, body = message. The app name ("Trip Clubhouse") is NOT
+ * title = sender's name, body = message. The app name ("TripClubhouse") is NOT
  * in the payload — iOS already renders it in the system notification header.
  */
 
@@ -133,7 +133,7 @@ self.addEventListener('push', (event) => {
   let data = {}
   try { data = event.data ? event.data.json() : {} } catch { data = {} }
 
-  const title = data.title || 'Trip Clubhouse' // sender's name (fallback if missing)
+  const title = data.title || 'TripClubhouse' // sender's name (fallback if missing)
   const body = data.body || 'New message'
   const url = data.url || '/'
   const tag = data.tag || 'trash-talk'

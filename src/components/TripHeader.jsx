@@ -1,4 +1,4 @@
-// Home banner — "Trip Clubhouse" small-caps wordmark, auto-fit trip name, date range.
+// Home banner — "TripClubhouse" small-caps wordmark, auto-fit trip name, date range.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
@@ -37,7 +37,7 @@ const styles = {
     borderBottom: '1px solid var(--line)',
     textAlign: 'center',
   },
-  // "Trip Clubhouse" wordmark — TOP, small small-caps serif label. Navy to match
+  // "TripClubhouse" wordmark — TOP, small small-caps serif label. Navy to match
   // the trip name and other banner elements (var(--navy), not a hardcoded hex).
   wordmark: {
     fontFamily: 'var(--font-sans)',
@@ -50,7 +50,7 @@ const styles = {
     marginBottom: '6px',
   },
   // Trip name — MIDDLE, the large dominant headline. Playfair Display (serif) to
-  // match the "Trip Clubhouse" wordmark's type language. font-size is set
+  // match the "TripClubhouse" wordmark's type language. font-size is set
   // dynamically by TripNameFit so it always stays on one line.
   tripName: {
     fontFamily: 'var(--font-serif)',
@@ -205,7 +205,7 @@ export default function TripHeader({ tripName, startDate, endDate, tripId, canEd
   return (
     <div style={{ ...styles.container, position: 'relative' }}>
       <button style={styles.homeBtn} onClick={() => navigate('/home')} aria-label="Your clubhouse" title="Your clubhouse"><Icon name="clubhouse" size={18} /></button>
-      <div style={styles.wordmark}>Trip Clubhouse</div>
+      <div style={styles.wordmark}>TripClubhouse</div>
 
       {editing ? (
         <div style={styles.editWrap}>

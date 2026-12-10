@@ -744,7 +744,7 @@ function InviteNewPlayerModal({ name, inviteToken, onClose }) {
     setTimeout(() => setCopied(false), 2000)
   }
   async function share() {
-    try { await navigator.share({ title: 'Join the trip', text: `${firstName}, join our golf trip on Trip Clubhouse:`, url }) } catch { /* cancelled */ }
+    try { await navigator.share({ title: 'Join the trip', text: `${firstName}, join our golf trip on TripClubhouse:`, url }) } catch { /* cancelled */ }
   }
   const btn = { flex: 1, border: 'none', borderRadius: 8, padding: '12px 16px', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }
   return createPortal(
@@ -2245,7 +2245,7 @@ function AppInfoPage() {
   return (
     <>
       <Card title="Add to Home Screen">
-        <div style={s.introText}>Install Trip Clubhouse on your home screen for the best experience.</div>
+        <div style={s.introText}>Install TripClubhouse on your home screen for the best experience.</div>
         <Expandable title="iPhone Instructions" sub="Safari · 4 steps" steps={[
           'Open this page in Safari',
           'Tap the Share button (box with arrow) at the bottom of the screen',
@@ -2265,7 +2265,7 @@ function AppInfoPage() {
           'Open the Settings app',
           'Scroll down and tap "Safari"',
           'Tap "Clear History and Website Data"',
-          'Confirm, then reopen Trip Clubhouse',
+          'Confirm, then reopen TripClubhouse',
         ]} />
         <Expandable title="Clear Chrome Cache" sub="Android · 3 steps" steps={[
           'In Chrome, tap the three-dot menu (⋮)',
@@ -2275,11 +2275,11 @@ function AppInfoPage() {
       </Card>
 
       <Card title="About">
-        <InfoRow label="App" value="Trip Clubhouse" />
+        <InfoRow label="App" value="TripClubhouse" />
         <InfoRow label="Built by" value="Owen Chamberlin" />
         <InfoRow label="Version" value="v2026.1" last />
         <div style={{ fontSize: '12px', color: 'var(--slate)', textAlign: 'center', marginTop: '12px' }}>
-          © 2026 The Trip Clubhouse. All rights reserved.
+          © 2026 TripClubhouse. All rights reserved.
         </div>
       </Card>
     </>
@@ -3280,7 +3280,7 @@ export default function MenuDrawer({
         {/* Footer: app name, App info and Install guide, version. */}
         <div style={s.drawerFooter}>
           <div style={s.footerRule} />
-          <div style={s.footerBrand}>Trip Clubhouse</div>
+          <div style={s.footerBrand}>TripClubhouse</div>
           <div style={s.footerLinks}>
             <button style={s.footerLink} onClick={() => setPage('app-info')}>App info</button>
             <span aria-hidden="true">·</span>
@@ -3395,7 +3395,7 @@ export default function MenuDrawer({
         </SecondaryPage>
       )}
       {page === 'app-info' && (
-        <SecondaryPage context="Trip Clubhouse" title="App info" onBack={backToDrawer}>
+        <SecondaryPage context="TripClubhouse" title="App info" onBack={backToDrawer}>
           <AppInfoPage />
         </SecondaryPage>
       )}

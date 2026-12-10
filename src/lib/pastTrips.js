@@ -1,4 +1,4 @@
-// Past trips (Owen 2026-11-06): trips played before Trip Clubhouse, brought in
+// Past trips (Owen 2026-11-06): trips played before TripClubhouse, brought in
 // from the old trip spreadsheets — who went, each player's handicap index, the
 // teams and the result. There are no scores, so they count toward trips played,
 // the handicap chart and trips won, and nothing that needs a scorecard.

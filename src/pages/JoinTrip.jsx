@@ -198,7 +198,7 @@ export default function JoinTrip() {
     return (
       <div style={sh.page}>
         <div style={sh.card}>
-          <div style={sh.eyebrow}>Trip Clubhouse</div>
+          <div style={sh.eyebrow}>TripClubhouse</div>
           {trip?.name && <div style={sh.tripName}>{trip.name}</div>}
           <div style={sh.prompt}>
             We found <span style={sh.matchName}>{candidate.name}</span> on the guest list. Is that you?
@@ -218,7 +218,7 @@ export default function JoinTrip() {
     return (
       <div style={sh.page}>
         <div style={sh.card}>
-          <div style={sh.eyebrowLg}>Trip Clubhouse</div>
+          <div style={sh.eyebrowLg}>TripClubhouse</div>
           <div style={sh.body}>
             We couldn&rsquo;t find you on the guest list for this trip.
           </div>
@@ -239,7 +239,7 @@ export default function JoinTrip() {
     return (
       <div style={sh.page}>
         <div style={sh.card}>
-          <div style={sh.eyebrow}>Trip Clubhouse</div>
+          <div style={sh.eyebrow}>TripClubhouse</div>
           {trip?.name && <div style={sh.tripName}>{trip.name}</div>}
           <div style={sh.error}>{error}</div>
           <button style={sh.btn} onClick={backToSignIn}>Back to sign in</button>
@@ -252,7 +252,7 @@ export default function JoinTrip() {
   return (
     <div style={sh.page}>
       <div style={sh.card}>
-        <div style={sh.eyebrow}>Trip Clubhouse</div>
+        <div style={sh.eyebrow}>TripClubhouse</div>
         <div style={sh.loading}>{status === 'claiming' ? 'Joining the trip…' : 'Loading…'}</div>
       </div>
     </div>

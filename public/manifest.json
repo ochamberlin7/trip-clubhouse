@@ -1,6 +1,6 @@
 {
-  "name": "Trip Clubhouse",
-  "short_name": "Trip Clubhouse",
+  "name": "TripClubhouse",
+  "short_name": "TripClubhouse",
   "description": "Run your golf trip: pairings, live scores, standings and the trash talk.",
   "start_url": "/",
   "scope": "/",

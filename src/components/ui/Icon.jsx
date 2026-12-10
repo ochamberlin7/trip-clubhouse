@@ -1,4 +1,4 @@
-// The Trip Clubhouse icon family (Letterpress Green design system).
+// The TripClubhouse icon family (Letterpress Green design system).
 // One geometry per name, drawn on a 24-unit grid with a 1.5px stroke, square caps
 // and mitre joins. Interface icons come from here, never from emoji or text glyphs.
 // Usage: <Icon name="flag" />  <Icon name="check" size={16} />  <Icon name="menu" title="Menu" />

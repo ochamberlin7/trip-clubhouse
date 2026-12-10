@@ -57,7 +57,7 @@ export default function Login() {
     <div className="auth-page">
       <div className="auth-card">
         <div>
-          <p className="auth-brand">Trip Clubhouse</p>
+          <p className="auth-brand">TripClubhouse</p>
           <h2>Sign in</h2>
         </div>
         {message && (
@@ -99,14 +99,14 @@ export default function Login() {
         </form>
         {showInviteNote ? (
           <div style={{ borderTop: '1px solid var(--line-soft)', paddingTop: 16, textAlign: 'center' }}>
-            <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink)', margin: '0 0 4px' }}>New to Trip Clubhouse?</p>
+            <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink)', margin: '0 0 4px' }}>New to TripClubhouse?</p>
             <p style={{ fontSize: 14, color: 'var(--slate)', lineHeight: 1.5, margin: 0 }}>
-              Trip Clubhouse is invite only for now. To create an account, open the invite link a current member sent you.
+              TripClubhouse is invite only for now. To create an account, open the invite link a current member sent you.
             </p>
           </div>
         ) : (
           <div style={{ textAlign: 'center', marginTop: 4 }}>
-            <p style={{ fontSize: 14, color: 'var(--slate)', margin: '0 0 10px' }}>New to Trip Clubhouse?</p>
+            <p style={{ fontSize: 14, color: 'var(--slate)', margin: '0 0 10px' }}>New to TripClubhouse?</p>
             <Link
               to={signupTo}
               className="btn btn-secondary"
@@ -123,7 +123,7 @@ export default function Login() {
         onClose={closeAbout}
         src="/demo/trip-clubhouse-demo.mp4"
         poster="/demo/trip-clubhouse-demo.jpg"
-        title="Trip Clubhouse demo video"
+        title="TripClubhouse demo video"
       />
     </div>
   )
