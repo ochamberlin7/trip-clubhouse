@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useGroup } from '../../context/GroupContext'
 import ProfileAvatar from '../../components/ProfileAvatar'
+import { supabase } from '../../lib/supabase'
 import SwipeDeleteRow, { TrashIcon } from '../../components/SwipeDeleteRow'
 import { splitTrips, daysUntilTrip, restoreDaysLeft, tripListRemoveNotice } from '../../lib/myTrips'
 import { useMyCareer } from '../../lib/useMyCareer'
@@ -38,7 +39,9 @@ const CAPS = { fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercas
 const h = {
   page: { minHeight: '100vh', background: 'var(--bg0)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 40px)', boxSizing: 'border-box' },
   // Masthead: clears the phone's status bar / notch.
-  mast: { background: NAVY, padding: '18px 16px 22px', paddingTop: 'calc(env(safe-area-inset-top) + 18px)', display: 'flex', flexDirection: 'column', alignItems: 'center' },
+  mast: { position: 'relative', background: NAVY, padding: '18px 16px 22px', paddingTop: 'calc(env(safe-area-inset-top) + 18px)', display: 'flex', flexDirection: 'column', alignItems: 'center' },
+  // Profile button at the top right of the masthead (the photo opens Profile too).
+  profileBtn: { position: 'absolute', top: 'calc(env(safe-area-inset-top) + 10px)', right: 8, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', padding: 0, color: GOLD_TEXT, cursor: 'pointer' },
   brand: { margin: 0, fontFamily: SERIF, fontSize: 30, fontWeight: 700, lineHeight: 1.05, color: GOLD_TEXT, textAlign: 'center' },
   // Large profile photo (initials if none) in a gold ring; opens the Profile page.
   avatar: { position: 'static', top: 'auto', right: 'auto', marginTop: 14, width: 68, height: 68, fontSize: 22, border: `2px solid ${GOLD}`, boxShadow: `0 0 0 3px ${NAVY}, 0 0 0 4px rgba(176,138,62,0.5)` },
@@ -166,6 +169,16 @@ export default function HomePage() {
   const [showAllPast, setShowAllPast] = useState(false)
   const [joining, setJoining] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [inviteErr, setInviteErr] = useState(false)
+  // The member's personal invite link (/signup?code=). Sign-up is invite only, so
+  // Invite friends must share this, not the bare site. Loaded up front so the tap
+  // can open the share sheet straight away (iOS refuses a share after a slow await).
+  const [inviteUrl, setInviteUrl] = useState(null)
+  useEffect(() => {
+    let live = true
+    supabase.rpc('my_invite_code').then(({ data }) => { if (live && data) setInviteUrl(`${APP_URL}/signup?code=${data}`) })
+    return () => { live = false }
+  }, [])
   const [notice, setNotice] = useState(null) // { trip, title, body, canOpen } from a row swipe
   const [showDeleted, setShowDeleted] = useState(false)
 
@@ -176,11 +189,22 @@ export default function HomePage() {
   function openTrip(id) { switchTrip(id); navigate('/dashboard') }
 
   async function inviteFriends() {
-    if (navigator.share) {
-      try { await navigator.share({ title: 'Trip Clubhouse', text: INVITE_MESSAGE, url: APP_URL }) } catch { /* cancelled */ }
+    let url = inviteUrl
+    if (!url) {
+      const { data } = await supabase.rpc('my_invite_code')
+      url = data ? `${APP_URL}/signup?code=${data}` : null
+      if (url) setInviteUrl(url)
+    }
+    if (!url) {
+      setInviteErr(true)
+      setTimeout(() => setInviteErr(false), 3000)
       return
     }
-    try { await navigator.clipboard.writeText(`${INVITE_MESSAGE} ${APP_URL}`) } catch { /* ignore */ }
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Trip Clubhouse', text: INVITE_MESSAGE, url }) } catch { /* cancelled */ }
+      return
+    }
+    try { await navigator.clipboard.writeText(`${INVITE_MESSAGE} ${url}`) } catch { /* ignore */ }
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -236,6 +260,9 @@ export default function HomePage() {
   return (
     <div style={h.page}>
       <header style={h.mast}>
+        <button type="button" className="press" style={h.profileBtn} onClick={() => navigate('/profile', { state: { from: '/home' } })} aria-label="Profile" title="Profile">
+          <Icon name="user" size={26} />
+        </button>
         <h1 style={h.brand}>Trip Clubhouse</h1>
         <ProfileAvatar style={h.avatar} />
         {displayName && <p style={h.who}>{displayName}</p>}
@@ -249,13 +276,13 @@ export default function HomePage() {
           <button style={{ ...h.btn, ...h.btnPrimary }} onClick={() => navigate('/onboarding/trip')}>Start a new trip</button>
           <div style={h.actionRow}>
             <button style={h.btn} onClick={() => setJoining(true)}>Join a trip</button>
-            <button style={h.btn} onClick={inviteFriends}>{copied ? 'Link copied' : 'Invite friends'}</button>
+            <button style={h.btn} onClick={inviteFriends}>{inviteErr ? "Couldn't get link" : copied ? 'Link copied' : 'Invite friends'}</button>
           </div>
         </div>
 
         {isNew && (
           <div style={{ ...h.box, padding: 14, fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.5 }}>
-            <div style={{ fontFamily: SERIF, fontSize: 17, fontWeight: 700, color: INK, marginBottom: 4 }}>Got an invite?</div>
+            <div style={{ fontFamily: SERIF, fontSize: 17, fontWeight: 700, color: INK, marginBottom: 4 }}>Got a trip invite?</div>
             Tap the link your commissioner sent, or tap <b>Join a trip</b> and paste it.
           </div>
         )}
