@@ -88,8 +88,9 @@ function HomeScreenBody({ platform }) {
         options={[{ id: 'ios', label: 'iPhone' }, { id: 'android', label: 'Android' }]} style={{ margin: '2px 0 6px' }} />
       {tab === 'ios' ? (
         <ol className="ds-tips-steps">
-          <li><span>Tap <span className="ds-tips-inline"><Icon name="share" size={16} /></span> <b>Share</b> (in Safari on iOS 26 it's under <span className="ds-tips-inline"><Icon name="dots" size={16} /></span>; in Chrome it's by the address bar)</span></li>
-          <li><span>Tap <b>Add to Home Screen</b></span></li>
+          <li><span>Open thetripclubhouse.com in <b>Safari</b>, not Chrome</span></li>
+          <li><span>Tap <span className="ds-tips-inline"><Icon name="menu" size={16} /></span> in the address bar, then <b>Share</b></span></li>
+          <li><span>Tap <b>View More</b>, then <b>Add to Home Screen</b></span></li>
           <li><span>Tap <b>Add</b>, then open it from the new icon</span></li>
         </ol>
       ) : (
