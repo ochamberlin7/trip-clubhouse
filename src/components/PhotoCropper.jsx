@@ -13,7 +13,7 @@ const circleSize = () => Math.max(200, Math.min(window.innerWidth - 56, window.i
 
 const st = {
   shell: { position: 'fixed', inset: 0, zIndex: 1000, background: 'var(--ink)', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-sans)' },
-  bar: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', paddingTop: 'max(env(safe-area-inset-top), 12px)', color: '#fff' },
+  bar: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', paddingTop: 'max(var(--safe-top), 12px)', color: '#fff' },
   title: { fontFamily: 'var(--font-serif)', fontSize: 18, fontWeight: 700 },
   cancel: { background: 'none', border: 'none', color: 'var(--on-primary)', fontSize: 16, fontFamily: 'inherit', padding: '6px 2px', cursor: 'pointer' },
   save: { background: 'var(--accent)', border: 'none', color: '#fff', fontSize: 15, fontWeight: 700, fontFamily: 'inherit', padding: '8px 18px', borderRadius: 999, cursor: 'pointer' },

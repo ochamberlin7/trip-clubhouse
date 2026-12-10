@@ -33,7 +33,7 @@ const styles = {
     background: 'var(--paper)',
     // Top-most element on the Home tab now (tab bar moved to the bottom), so it
     // carries the status-bar / notch inset; white bg fills the safe area.
-    padding: 'max(env(safe-area-inset-top), 20px) 56px 16px',
+    padding: 'max(var(--safe-top), 20px) 56px 16px',
     borderBottom: '1px solid var(--line)',
     textAlign: 'center',
   },
@@ -75,7 +75,7 @@ const styles = {
   // mirroring the commissioner's pencil at the top right (design decision 2026-11-08).
   homeBtn: {
     position: 'absolute',
-    top: 'max(env(safe-area-inset-top), 14px)',
+    top: 'max(var(--safe-top), 14px)',
     left: 14,
     width: 34,
     height: 34,
@@ -91,7 +91,7 @@ const styles = {
   },
   editBtn: {
     position: 'absolute',
-    top: 'max(env(safe-area-inset-top), 20px)',
+    top: 'max(var(--safe-top), 20px)',
     right: 14,
     background: 'none',
     border: 'none',

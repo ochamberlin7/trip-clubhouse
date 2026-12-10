@@ -2,14 +2,8 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { authRedirectTarget, signupInviteCode } from '../../lib/loginLanding'
+import { authRedirectTarget, signupInviteCode, INVITE_ONLY } from '../../lib/loginLanding'
 
-// Invite-only sign-up switch (migration 20260687). On: a new account needs an invite
-// code, from a member's personal link (Invite friends on Your clubhouse, or Profile >
-// Invite a friend: /signup?code=), a trip link or a group link. Off (false) shows the
-// form to anyone. The database trigger is switched separately: 20260688 drops it,
-// 20260689 puts it back.
-const INVITE_ONLY = true
 
 // Display-only formatter: a 10-digit number becomes (xxx) xxx-xxxx; anything else
 // (e.g. an international number) is left untouched. The submitted value is always

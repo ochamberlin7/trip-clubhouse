@@ -39,9 +39,9 @@ const CAPS = { fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercas
 const h = {
   page: { minHeight: '100vh', background: 'var(--bg0)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 40px)', boxSizing: 'border-box' },
   // Masthead: clears the phone's status bar / notch.
-  mast: { position: 'relative', background: NAVY, padding: '18px 16px 22px', paddingTop: 'calc(env(safe-area-inset-top) + 18px)', display: 'flex', flexDirection: 'column', alignItems: 'center' },
+  mast: { position: 'relative', background: NAVY, padding: '18px 16px 22px', paddingTop: 'calc(var(--safe-top) + 18px)', display: 'flex', flexDirection: 'column', alignItems: 'center' },
   // Profile button at the top right of the masthead (the photo opens Profile too).
-  profileBtn: { position: 'absolute', top: 'calc(env(safe-area-inset-top) + 10px)', right: 8, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', padding: 0, color: GOLD_TEXT, cursor: 'pointer' },
+  profileBtn: { position: 'absolute', top: 'calc(var(--safe-top) + 10px)', right: 8, width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', padding: 0, color: GOLD_TEXT, cursor: 'pointer' },
   brand: { margin: 0, fontFamily: SERIF, fontSize: 30, fontWeight: 700, lineHeight: 1.05, color: GOLD_TEXT, textAlign: 'center' },
   // Large profile photo (initials if none) in a gold ring; opens the Profile page.
   avatar: { position: 'static', top: 'auto', right: 'auto', marginTop: 14, width: 68, height: 68, fontSize: 22, border: `2px solid ${GOLD}`, boxShadow: `0 0 0 3px ${NAVY}, 0 0 0 4px rgba(176,138,62,0.5)` },

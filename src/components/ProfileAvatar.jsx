@@ -70,7 +70,7 @@ export default function ProfileAvatar({ style }) {
       onClick={() => navigate('/profile', { state: { from: location.pathname } })}
       style={{
         position: 'absolute',
-        top: 'calc(env(safe-area-inset-top) + 60px)',
+        top: 'calc(var(--safe-top) + 60px)',
         right: 14,
         zIndex: 90,
         cursor: 'pointer',

@@ -81,7 +81,7 @@ const s = {
   // bottom nav, so Menu is a real tab (the nav shows it active) and any other tab
   // closes it. Same 430px column as the rest of the app.
   drawer: { position: 'fixed', top: 0, bottom: 'var(--tab-bar-space)', left: '50%', transform: 'translateX(-50%)', width: '100%', maxWidth: 430, background: 'var(--stone)', zIndex: 210, display: 'flex', flexDirection: 'column', overflowY: 'auto' },
-  drawerHeader: { display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', paddingTop: 'max(calc(env(safe-area-inset-top) + 8px), 14px)', background: 'var(--paper)', borderBottom: '1px solid var(--line)', position: 'relative', flexShrink: 0 },
+  drawerHeader: { display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', paddingTop: 'max(calc(var(--safe-top) + 8px), 14px)', background: 'var(--paper)', borderBottom: '1px solid var(--line)', position: 'relative', flexShrink: 0 },
   profileBtn: { display: 'block', flex: 1, minWidth: 0, background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit' },
   badgeBtn: { display: 'block', background: 'none', border: 'none', padding: 0, cursor: 'pointer', borderRadius: '50%' },
   photoErr: { display: 'block', fontSize: '11px', color: 'var(--bad)', marginTop: '3px', lineHeight: 1.3 },
@@ -89,7 +89,7 @@ const s = {
   cameraDot: { position: 'absolute', right: -3, bottom: -3, width: 22, height: 22, padding: 0, borderRadius: '50%', background: 'var(--mist)', border: '2px solid #fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', cursor: 'pointer' },
   profileName: { display: 'block', fontFamily: 'var(--font-serif)', fontSize: '19px', fontWeight: 700, color: 'var(--ink)', lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   profileLink: { display: 'block', fontSize: '12.5px', fontWeight: 500, color: 'var(--slate)', marginTop: '3px' },
-  closeBtn: { position: 'absolute', top: 'max(env(safe-area-inset-top), 12px)', right: '12px', width: '32px', height: '32px', borderRadius: '50%', background: 'none', border: 'none', color: 'var(--mist)', fontSize: '17px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  closeBtn: { position: 'absolute', top: 'max(var(--safe-top), 12px)', right: '12px', width: '32px', height: '32px', borderRadius: '50%', background: 'none', border: 'none', color: 'var(--mist)', fontSize: '17px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' },
   nav: { flex: 1, padding: '14px 14px 20px', display: 'flex', flexDirection: 'column', gap: 12 },
   group: { background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--card-radius)', overflow: 'hidden' },
   groupLabel: { display: 'flex', alignItems: 'center', gap: 10, fontSize: 10.5, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--primary)', margin: '4px 0 -4px' },
@@ -113,7 +113,7 @@ const s = {
   // Secondary pages sit above the tab content and below the bottom nav (z 220), ending at
   // the nav's top edge, so Score / Home / Standings stay one tap away from inside them.
   page: { position: 'fixed', top: 0, bottom: 'var(--tab-bar-space)', left: '50%', transform: 'translateX(-50%)', width: '100%', maxWidth: 430, zIndex: 212, background: 'var(--stone)', overflowY: 'auto', display: 'flex', flexDirection: 'column' },
-  pageHeader: { position: 'sticky', top: 0, zIndex: 10, background: 'var(--paper)', padding: '12px 16px 12px', paddingTop: 'max(env(safe-area-inset-top), 12px)', borderBottom: '1px solid var(--line)', display: 'flex', alignItems: 'flex-start', gap: '12px' },
+  pageHeader: { position: 'sticky', top: 0, zIndex: 10, background: 'var(--paper)', padding: '12px 16px 12px', paddingTop: 'max(var(--safe-top), 12px)', borderBottom: '1px solid var(--line)', display: 'flex', alignItems: 'flex-start', gap: '12px' },
   backBtn: { width: 34, height: 34, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', cursor: 'pointer', color: 'var(--primary)', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   pageContext: { fontSize: '10.5px', textTransform: 'uppercase', letterSpacing: '.14em', color: 'var(--slate)', fontWeight: 600 },
   pageTitle: { fontFamily: 'var(--font-serif)', fontSize: '22px', fontWeight: 700, color: 'var(--primary)', marginTop: '3px', lineHeight: 1.15 },
