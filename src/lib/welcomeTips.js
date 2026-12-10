@@ -10,7 +10,8 @@ export const WELCOME_SEEN_KEY = 'welcome_tips_seen'
 // Which phone and browser we're on, for card 1 (Add to Home Screen).
 //   standalone  already opened from the Home Screen
 //   ios         Safari on iPhone or iPad: Share > Add to Home Screen
-//   ios-inapp   another browser on iPhone (Chrome, Gmail, Instagram…): send them to Safari
+//   ios-inapp   another browser on iPhone (Chrome, Gmail, Instagram…); card 1 shows the
+//               same iPhone steps (Chrome on iOS can add to the Home Screen too)
 //   android     Chrome on Android: menu > Install app
 //   other       a computer
 export function detectPlatform(userAgent = '', { standalone = false, maxTouchPoints = 0 } = {}) {
