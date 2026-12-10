@@ -301,7 +301,7 @@ export default function HomePage() {
         {isNew && (
           <div style={{ ...h.box, padding: 14, fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.5 }}>
             <div style={{ fontFamily: SERIF, fontSize: 17, fontWeight: 700, color: INK, marginBottom: 4 }}>Got a trip invite?</div>
-            Tap the link your commissioner sent, or tap <b>Join a trip</b> and paste it.
+            Tap the link your commissioner sent, or tap <b>Join a trip</b> and paste the link.
           </div>
         )}
 

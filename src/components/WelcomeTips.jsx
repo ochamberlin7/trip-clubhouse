@@ -5,8 +5,8 @@ import Segmented from './ui/Segmented'
 import { detectPlatform, welcomeCards, defaultPhoneTab } from '../lib/welcomeTips'
 
 // Welcome tips: a few cards over Your clubhouse the first time someone signs in
-// (Add TripClubhouse to your Home Screen, Got a trip link?, Or start your own, Bring
-// your crew). Dots show where you are; Next or a swipe moves on, Skip closes. The
+// (Add TripClubhouse to your Home Screen, Got a trip link?, Start your own trip, Bring
+// your friends). Dots show where you are; Next or a swipe moves on, Skip closes. The
 // last card ends with Start a new trip or Done. HomePage decides when to open it
 // (lib/welcomeTips.js shouldShowWelcome) and saves that it was seen.
 
@@ -79,20 +79,8 @@ function CrewArt() {
 
 function HomeScreenBody({ platform }) {
   const [tab, setTab] = useState(() => defaultPhoneTab(typeof window === 'undefined' ? '' : window.navigator.userAgent))
-  const [copied, setCopied] = useState(false)
   const [canInstall, setCanInstall] = useState(!!installEvent)
 
-  if (platform === 'ios-inapp') {
-    return (
-      <>
-        <p>On iPhone, only Safari can add TripClubhouse to your Home Screen. Copy the link, open Safari, paste it and sign in there.</p>
-        <Button variant="secondary" block icon={copied ? 'check' : 'link'} onClick={async () => {
-          try { await navigator.clipboard.writeText(window.location.origin + '/home') } catch { /* ignore */ }
-          setCopied(true)
-        }}>{copied ? 'Link copied' : 'Copy link'}</Button>
-      </>
-    )
-  }
   return (
     <>
       <p>It opens full screen like an app, and score alerts work.</p>
@@ -100,7 +88,7 @@ function HomeScreenBody({ platform }) {
         options={[{ id: 'ios', label: 'iPhone' }, { id: 'android', label: 'Android' }]} style={{ margin: '2px 0 6px' }} />
       {tab === 'ios' ? (
         <ol className="ds-tips-steps">
-          <li><span>In Safari, tap <span className="ds-tips-inline"><Icon name="share" size={16} /></span> <b>Share</b> (on iOS 26 it's under <span className="ds-tips-inline"><Icon name="dots" size={16} /></span>)</span></li>
+          <li><span>Tap <span className="ds-tips-inline"><Icon name="share" size={16} /></span> <b>Share</b> (in Safari on iOS 26 it's under <span className="ds-tips-inline"><Icon name="dots" size={16} /></span>; in Chrome it's by the address bar)</span></li>
           <li><span>Tap <b>Add to Home Screen</b></span></li>
           <li><span>Tap <b>Add</b>, then open it from the new icon</span></li>
         </ol>
@@ -133,11 +121,12 @@ const CARDS = {
     title: 'Got a trip link?',
     art: () => <MessagesArt />,
     body: () => (<>
-      <p>Your commissioner sends one for each trip. Tap it, or tap <b>Join a trip</b> on Your clubhouse and paste the link, and you're on the roster.</p>
+      <p>Your commissioner sends one for each trip. Tap the link to join the trip.</p>
+      <p>Or tap <b>Join a trip</b> on Your clubhouse, paste the link, and you'll be added to the trip.</p>
     </>),
   },
   start: {
-    title: 'Or start your own',
+    title: 'Start your own trip',
     art: () => <TripArt />,
     body: () => (<>
       <p>Tap <b>Start a new trip</b> and pick the dates, courses and format. You're the commissioner: you set pairings and tee times.</p>
@@ -145,7 +134,7 @@ const CARDS = {
     </>),
   },
   invite: {
-    title: 'Bring your crew',
+    title: 'Bring your friends',
     art: () => <CrewArt />,
     body: () => (
       <p>TripClubhouse is invite only for now. <b>Invite friends</b> on Your clubhouse sends your personal link, the only way someone new can make an account.</p>
