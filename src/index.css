@@ -41,10 +41,10 @@
   --card-radius: 4px;
   --shadow-card: none;
   --shadow-pop:  0 8px 20px -10px rgba(22,28,38,.35);   /* menus, sheets only */
-  /* Top of the screen: the status-bar inset plus 14px on phones that have one, so
+  /* Top of the screen: the status-bar inset plus 32px on phones that have one, so
      headers sit clear of the iOS 26 frosted fade under the clock (0 on desktop).
      Use this instead of env(safe-area-inset-top). */
-  --safe-top: calc(env(safe-area-inset-top, 0px) + min(calc(env(safe-area-inset-top, 0px) * 100), 14px));
+  --safe-top: calc(env(safe-area-inset-top, 0px) + min(calc(env(safe-area-inset-top, 0px) * 100), 32px));
   --scrim:       rgba(22,28,38,.88);   /* behind a full-screen dialog (video) */
   /* type */
   --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
