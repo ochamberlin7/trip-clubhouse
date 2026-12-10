@@ -15,7 +15,6 @@ import { rowUI, Disclosure, SaveLink, Toggle } from '../components/DisclosureRow
 import { ProfileBadge } from '../components/ProfileAvatar'
 import { useAvatarPicker } from '../components/useAvatarPicker'
 import Button from '../components/ui/Button'
-import Icon from '../components/ui/Icon'
 import LegalLinks from '../components/ui/LegalLinks'
 import { deleteMyAccount, isDeleteConfirmed, DELETE_CONFIRM_WORD } from '../lib/deleteAccount'
 import { isPushSupported, pushPermission, enablePush, disablePush, hasActiveSubscription, markPromptDismissed, clearPromptDismissed } from '../lib/push'
@@ -355,14 +354,6 @@ export default function ProfilePage() {
         <Disclosure label="Invite a friend" value="Share your link">
           <InviteFriendBody />
         </Disclosure>
-
-        <div style={rowUI.divider}>
-          <button type="button" style={rowUI.rowBtn} onClick={() => navigate('/home', { state: { welcome: true } })}>
-            <span style={rowUI.label}>Welcome tips</span>
-            <span style={rowUI.value}>Show again</span>
-            <span style={rowUI.chevronBox}><Icon name="right" size={16} /></span>
-          </button>
-        </div>
 
         <Disclosure label="Notifications" value={!pushSupported ? 'Unavailable' : pushOn ? 'On' : 'Off'}>
           {pushSupported ? (
