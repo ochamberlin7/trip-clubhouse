@@ -89,7 +89,7 @@ function HomeScreenBody({ platform }) {
       {tab === 'ios' ? (
         <ol className="ds-tips-steps">
           <li><span>Open thetripclubhouse.com in <b>Safari</b>, not Chrome</span></li>
-          <li><span>Tap <span className="ds-tips-inline"><Icon name="menu" size={16} /></span> in the address bar, then <b>Share</b></span></li>
+          <li><span>Tap <span className="ds-tips-inline"><Icon name="page-menu" size={16} /></span> in the address bar, then <b>Share</b></span></li>
           <li><span>Tap <b>View More</b>, then <b>Add to Home Screen</b></span></li>
           <li><span>Tap <b>Add</b>, then open it from the new icon</span></li>
         </ol>

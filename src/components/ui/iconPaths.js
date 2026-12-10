@@ -9,6 +9,8 @@ export const PATHS = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  // Safari's page menu (iOS 26 address bar): two long lines over a shorter one.
+  'page-menu': '<path d="M4 7h16M4 12h16M4 17h11"/>',
   // menu sections
   players: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.5 3.5 0 0 1 0 7"/><path d="M17.5 14.5a6 6 0 0 1 4 5.5"/>',
   schedule: '<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m8.5 15.5 2.3 2.3 4.7-4.8"/>',
