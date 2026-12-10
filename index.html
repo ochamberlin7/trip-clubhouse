@@ -44,7 +44,16 @@
     <div id="root"></div>
 
     <script>
+      // Boot-time safety net: if the app fails before it draws, show why instead of a
+      // blank page. Once React has drawn something, errors belong to the app's own
+      // ErrorBoundary, so stray ones (Safari's Share sheet or an extension raising an
+      // opaque cross-origin "Script error.") must not paint this over a working page.
+      function appMounted() {
+        var root = document.getElementById('root');
+        return !!(root && root.childElementCount > 0);
+      }
       function showFatal(text) {
+        if (appMounted()) return;
         document.getElementById('boot-msg').style.display = 'none';
         var box = document.getElementById('fatal-error');
         box.style.display = 'block';
@@ -52,6 +61,8 @@
       }
 
       window.addEventListener('error', function(e) {
+        // Opaque errors from scripts that aren't ours carry no file or details.
+        if (e.message === 'Script error.' && !e.filename) return;
         showFatal(
           (e.message || 'Unknown error') +
           '\n\nFile: ' + (e.filename || 'unknown') + ':' + e.lineno +
