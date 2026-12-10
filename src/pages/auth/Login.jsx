@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { authRedirectTarget } from '../../lib/loginLanding'
+import { authRedirectTarget, signupInviteCode, INVITE_ONLY } from '../../lib/loginLanding'
 import Icon from '../../components/ui/Icon'
 import LegalLinks from '../../components/ui/LegalLinks'
 import VideoDialog from '../../components/ui/VideoDialog'
@@ -28,6 +28,10 @@ export default function Login() {
   const target = redirect || '/groups'
   // Carry the redirect through to signup so a new user doesn't lose the invite.
   const signupTo = redirect ? `/signup?redirect=${encodeURIComponent(redirect)}` : '/signup'
+  // Invite only: a visitor who isn't following an invite link is told how to get one
+  // instead of being offered a Create account button that leads nowhere.
+  const followingInvite = !!signupInviteCode({ redirect: searchParams.get('redirect'), invite: searchParams.get('invite') })
+  const showInviteNote = INVITE_ONLY && !followingInvite
 
   // Navigate only once auth is confirmed in context. This avoids a race where we
   // navigate to /join before `user` is set, which would bounce JoinTrip back to
@@ -93,16 +97,25 @@ export default function Login() {
             {loading ? 'Signing in' : 'Sign in'}
           </button>
         </form>
-        <div style={{ textAlign: 'center', marginTop: 4 }}>
-          <p style={{ fontSize: 14, color: 'var(--slate)', margin: '0 0 10px' }}>New to Trip Clubhouse?</p>
-          <Link
-            to={signupTo}
-            className="btn btn-secondary"
-            style={{ textDecoration: 'none' }}
-          >
-            Create an account
-          </Link>
-        </div>
+        {showInviteNote ? (
+          <div style={{ borderTop: '1px solid var(--line-soft)', paddingTop: 16, textAlign: 'center' }}>
+            <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink)', margin: '0 0 4px' }}>New to Trip Clubhouse?</p>
+            <p style={{ fontSize: 14, color: 'var(--slate)', lineHeight: 1.5, margin: 0 }}>
+              Trip Clubhouse is invite only for now. To create an account, open the invite link a current member sent you.
+            </p>
+          </div>
+        ) : (
+          <div style={{ textAlign: 'center', marginTop: 4 }}>
+            <p style={{ fontSize: 14, color: 'var(--slate)', margin: '0 0 10px' }}>New to Trip Clubhouse?</p>
+            <Link
+              to={signupTo}
+              className="btn btn-secondary"
+              style={{ textDecoration: 'none' }}
+            >
+              Create an account
+            </Link>
+          </div>
+        )}
       </div>
       <LegalLinks onAbout={() => setAboutOpen(true)} style={{ paddingBottom: 0 }} />
       <VideoDialog

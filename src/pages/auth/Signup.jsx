@@ -2,13 +2,8 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { authRedirectTarget, signupInviteCode } from '../../lib/loginLanding'
+import { authRedirectTarget, signupInviteCode, INVITE_ONLY } from '../../lib/loginLanding'
 
-// Invite-only sign-up switch (migration 20260687). Off while invite links are being
-// fixed (2026-12-09): the form always shows, and an invite code in the link is still
-// passed along. Set to true to bring the "Invite only for now" screen back; the
-// database trigger is turned off and on separately (migration 20260688).
-const INVITE_ONLY = false
 
 // Display-only formatter: a 10-digit number becomes (xxx) xxx-xxxx; anything else
 // (e.g. an international number) is left untouched. The submitted value is always

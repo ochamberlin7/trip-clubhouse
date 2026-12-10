@@ -30,6 +30,14 @@ export function postLoginDestination({ trips = [], now = new Date() } = {}) {
   return trip ? { path: '/dashboard', tripId: trip.id } : { path: '/home', tripId: null }
 }
 
+// Invite-only sign-up switch (migration 20260687). On: a new account needs an invite
+// code, from a member's personal link (Invite friends on Your clubhouse, or Profile >
+// Invite a friend: /signup?code=), a trip link or a group link. Sign-up shows "Invite
+// only for now" without one, and Login says so under Sign in. Off (false) shows the
+// form to anyone. The database trigger is switched separately: 20260688 drops it,
+// 20260689 puts it back.
+export const INVITE_ONLY = true
+
 // Invite-only sign-up (migration 20260687): the invite code a sign-up carries.
 // An explicit ?code= (a member's personal invite link) wins; otherwise the token in
 // the invite the visitor is following: ?redirect=/join/<token> (trip link) or

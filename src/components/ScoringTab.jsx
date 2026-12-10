@@ -1063,7 +1063,7 @@ export default function ScoringTab({ trip, rounds, currentUserId, isCommissioner
       {/* Transient toast shown if an optimistic score save fails to persist. */}
       {saveError && (
         <div role="alert" onClick={() => setSaveError(null)} style={{
-          position: 'fixed', top: 'calc(env(safe-area-inset-top) + 12px)', left: '50%',
+          position: 'fixed', top: 'calc(var(--safe-top) + 12px)', left: '50%',
           transform: 'translateX(-50%)', zIndex: 300, maxWidth: '90%', textAlign: 'center',
           background: 'var(--bad)', color: '#fff', padding: '10px 16px', borderRadius: 8,
           fontSize: 13, fontWeight: 600, boxShadow: 'var(--shadow-pop)', cursor: 'pointer',

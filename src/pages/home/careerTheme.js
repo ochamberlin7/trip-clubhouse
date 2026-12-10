@@ -21,8 +21,8 @@ export const LNUM = { fontVariantNumeric: 'lining-nums tabular-nums', fontFeatur
 
 export const s = {
   page: { minHeight: '100vh', background: 'var(--bg0)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 40px)', boxSizing: 'border-box' },
-  mast: { background: NAVY, padding: '14px 16px 20px', paddingTop: 'calc(env(safe-area-inset-top) + 14px)', position: 'relative', textAlign: 'center' },
-  back: { position: 'absolute', left: 16, top: 'calc(env(safe-area-inset-top) + 14px)', display: 'inline-flex', alignItems: 'center', gap: 3, background: 'none', border: 'none', padding: 0, color: GOLD_TEXT, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
+  mast: { background: NAVY, padding: '14px 16px 20px', paddingTop: 'calc(var(--safe-top) + 14px)', position: 'relative', textAlign: 'center' },
+  back: { position: 'absolute', left: 16, top: 'calc(var(--safe-top) + 14px)', display: 'inline-flex', alignItems: 'center', gap: 3, background: 'none', border: 'none', padding: 0, color: GOLD_TEXT, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' },
   eyebrow: { fontSize: 10.5, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--on-primary-soft)', marginTop: 26 },
   // Individual | Group switch, first thing under the navy header.
   switchRow: { display: 'flex', justifyContent: 'center' },

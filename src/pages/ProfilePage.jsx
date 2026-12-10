@@ -39,7 +39,7 @@ const DEV_USER_EMAIL = 'o.chamberlin@gmail.com'
 
 const hdr = {
   page: { minHeight: '100vh', background: 'var(--stone)' },
-  bar: { position: 'sticky', top: 0, zIndex: 10, background: 'var(--paper)', padding: 'max(env(safe-area-inset-top), 16px) 16px 12px', borderBottom: '1px solid var(--line)', display: 'flex', alignItems: 'center', gap: 12 },
+  bar: { position: 'sticky', top: 0, zIndex: 10, background: 'var(--paper)', padding: 'max(var(--safe-top), 16px) 16px 12px', borderBottom: '1px solid var(--line)', display: 'flex', alignItems: 'center', gap: 12 },
   back: { width: 34, height: 34, flexShrink: 0, borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--paper)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0 },
   eyebrow: { fontSize: 10.5, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--slate)' },
   title: { fontFamily: 'var(--font-serif)', fontSize: 23, fontWeight: 700, color: 'var(--primary)', lineHeight: 1.15, marginTop: 3 },

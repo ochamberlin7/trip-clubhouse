@@ -76,6 +76,8 @@ Nothing user-readable below 10.5px. Numbers that sit in a column get
 | `--shadow-pop` | soft shadow, menus and sheets only |
 | `--scrim` | dark ink wash behind a full-screen dialog (`VideoDialog`) |
 
+Top of the screen: pad headers with `var(--safe-top)` (the status-bar inset plus 14px on phones), never the bare `env(safe-area-inset-top)`, so titles and buttons sit clear of the iOS 26 frosted fade under the clock.
+
 Spacing steps: 4, 8, 12, 16, 24. Page gutter 16px (`.dashboard-content`, `.x-content`).
 Gap between cards 12px. Row padding 11–12px vertical, 14px horizontal.
 

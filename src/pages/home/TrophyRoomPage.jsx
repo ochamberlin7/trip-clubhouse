@@ -13,7 +13,7 @@ const SERIF = 'var(--font-serif)'
 
 const t = {
   page: { minHeight: '100vh', background: 'var(--stone)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 40px)', boxSizing: 'border-box' },
-  mast: { background: 'var(--paper)', borderBottom: '1px solid var(--line)', padding: 'max(env(safe-area-inset-top), 12px) 16px 12px', display: 'flex', alignItems: 'flex-start', gap: 12 },
+  mast: { background: 'var(--paper)', borderBottom: '1px solid var(--line)', padding: 'max(var(--safe-top), 12px) 16px 12px', display: 'flex', alignItems: 'flex-start', gap: 12 },
   inner: { maxWidth: 480, margin: '0 auto', padding: '16px 16px 0', display: 'flex', flexDirection: 'column', gap: 16 },
   back: { width: 34, height: 34, flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', padding: 0, color: 'var(--primary)', cursor: 'pointer' },
   eyebrow: { fontSize: 10.5, fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--slate)' },
