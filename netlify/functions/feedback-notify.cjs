@@ -86,7 +86,7 @@ exports.handler = async (event) => {
   const subject = `New ${catLabel} from ${fromName}`
 
   const text = [
-    `New feedback submitted to Trip Clubhouse.`,
+    `New feedback submitted to TripClubhouse.`,
     ``,
     `Category: ${catLabel}`,
     `From:     ${fromName} <${fromEmail}>`,
@@ -102,7 +102,7 @@ exports.handler = async (event) => {
   const html = `
     <div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#0D1B2A">
       <h2 style="margin:0 0 4px;font-size:18px;color:#1B3F6E">New ${esc(catLabel)}</h2>
-      <p style="margin:0 0 16px;color:#7A8FA6;font-size:13px">Trip Clubhouse feedback · ${esc(when)}</p>
+      <p style="margin:0 0 16px;color:#7A8FA6;font-size:13px">TripClubhouse feedback · ${esc(when)}</p>
       <table style="border-collapse:collapse;font-size:14px;margin-bottom:16px">
         <tr><td style="padding:4px 12px 4px 0;color:#7A8FA6">From</td><td style="padding:4px 0;font-weight:600">${esc(fromName)} &lt;${esc(fromEmail)}&gt;</td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#7A8FA6">Trip</td><td style="padding:4px 0;font-weight:600">${esc(tripLabel)}</td></tr>
@@ -113,7 +113,7 @@ exports.handler = async (event) => {
       ${id ? `<p style="margin:12px 0 0;color:#B4BECB;font-size:12px">Row id: ${esc(String(id))}</p>` : ''}
     </div>`
 
-  const from = process.env.FEEDBACK_FROM || 'Trip Clubhouse <onboarding@resend.dev>'
+  const from = process.env.FEEDBACK_FROM || 'TripClubhouse <onboarding@resend.dev>'
 
   try {
     const res = await fetch('https://api.resend.com/emails', {

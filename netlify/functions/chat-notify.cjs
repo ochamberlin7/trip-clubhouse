@@ -118,7 +118,7 @@ exports.handler = async (event) => {
 
   // Banner format: sender's full name as the (bold) title, message as the body —
   // truncated at a word boundary (never mid-word), ellipsis only if actually cut.
-  // No app name in the payload: iOS already shows "Trip Clubhouse" (icon + name)
+  // No app name in the payload: iOS already shows "TripClubhouse" (icon + name)
   // in the system notification header, so a title of it would just stack twice.
   const title = msg.sender_name || 'New message'
   const body = truncateAtWord(msg.content, 50)

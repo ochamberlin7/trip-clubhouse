@@ -56,7 +56,7 @@ export default function InviteAccept() {
 
   return (
     <div className="auth-container">
-      <h1>Trip Clubhouse</h1>
+      <h1>TripClubhouse</h1>
       <h2>You're invited!</h2>
       <p>You've been invited to join <strong>{invite.groups.name}</strong></p>
       {!user && <p>You'll need to create an account or sign in first.</p>}

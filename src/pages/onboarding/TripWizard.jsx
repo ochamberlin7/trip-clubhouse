@@ -832,7 +832,7 @@ export default function TripWizard() {
       <div className="wizard-header">
         <div className="wizard-header-top">
           <div>
-            <p className="wizard-brand">Trip Clubhouse</p>
+            <p className="wizard-brand">TripClubhouse</p>
             <p className="wizard-title">{STEP_TITLES[step]}</p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>

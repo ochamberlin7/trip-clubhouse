@@ -44,7 +44,7 @@ export default function CreateGroup() {
 
   return (
     <div className="auth-container">
-      <h1>Trip Clubhouse</h1>
+      <h1>TripClubhouse</h1>
       <h2>Create a Group</h2>
       <p>A group is your crew: CTI, Family Golf Trip, Ireland 2027.</p>
       <form onSubmit={handleCreate}>

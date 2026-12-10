@@ -94,12 +94,12 @@ export default function Signup() {
       <div className="auth-page">
         <div className="auth-card">
           <div>
-            <p className="auth-brand">Trip Clubhouse</p>
+            <p className="auth-brand">TripClubhouse</p>
             <h2>{inviteState === 'checking' ? 'Checking your invite' : 'Invite only for now'}</h2>
           </div>
           {inviteState === 'none' && (
             <p style={{ fontSize: 14.5, color: 'var(--ink-2)', lineHeight: 1.5, margin: 0 }}>
-              Trip Clubhouse is invite only while we test it. Ask someone who is already on it to send you their invite link, then open that link to create your account.
+              TripClubhouse is invite only while we test it. Ask someone who is already on it to send you their invite link, then open that link to create your account.
             </p>
           )}
           <p style={{ textAlign: 'center', fontSize: 14, color: 'var(--slate)' }}>
@@ -115,7 +115,7 @@ export default function Signup() {
     <div className="auth-page">
       <div className="auth-card">
         <div>
-          <p className="auth-brand">Trip Clubhouse</p>
+          <p className="auth-brand">TripClubhouse</p>
           <h2>Create Account</h2>
         </div>
         <form className="auth-form" onSubmit={handleSignup}>

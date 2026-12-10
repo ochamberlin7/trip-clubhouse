@@ -15,6 +15,7 @@ import { rowUI, Disclosure, SaveLink, Toggle } from '../components/DisclosureRow
 import { ProfileBadge } from '../components/ProfileAvatar'
 import { useAvatarPicker } from '../components/useAvatarPicker'
 import Button from '../components/ui/Button'
+import Icon from '../components/ui/Icon'
 import LegalLinks from '../components/ui/LegalLinks'
 import { deleteMyAccount, isDeleteConfirmed, DELETE_CONFIRM_WORD } from '../lib/deleteAccount'
 import { isPushSupported, pushPermission, enablePush, disablePush, hasActiveSubscription, markPromptDismissed, clearPromptDismissed } from '../lib/push'
@@ -72,11 +73,11 @@ function InviteFriendBody() {
     setTimeout(() => setCopied(false), 2000)
   }
   async function share() {
-    try { await navigator.share({ title: 'Trip Clubhouse', text: 'Join me on Trip Clubhouse:', url }) } catch { /* cancelled */ }
+    try { await navigator.share({ title: 'TripClubhouse', text: 'Join me on TripClubhouse:', url }) } catch { /* cancelled */ }
   }
   return (
     <>
-      <div style={rowUI.note}>Trip Clubhouse is invite only for now. Anyone who opens your link can create an account and start or join a trip.</div>
+      <div style={rowUI.note}>TripClubhouse is invite only for now. Anyone who opens your link can create an account and start or join a trip.</div>
       {err && <div style={rowUI.err}>{err}</div>}
       {url && (
         <>
@@ -355,15 +356,23 @@ export default function ProfilePage() {
           <InviteFriendBody />
         </Disclosure>
 
+        <div style={rowUI.divider}>
+          <button type="button" style={rowUI.rowBtn} onClick={() => navigate('/home', { state: { welcome: true } })}>
+            <span style={rowUI.label}>Welcome tips</span>
+            <span style={rowUI.value}>Show again</span>
+            <span style={rowUI.chevronBox}><Icon name="right" size={16} /></span>
+          </button>
+        </div>
+
         <Disclosure label="Notifications" value={!pushSupported ? 'Unavailable' : pushOn ? 'On' : 'Off'}>
           {pushSupported ? (
             <>
               <Toggle on={pushOn} onClick={togglePush} label="Trash talk push notifications" />
-              <div style={rowUI.note}>Get a push (and an app-icon badge) when someone posts to the Trash Talk thread. iPhone: add Trip Clubhouse to your Home Screen first.</div>
+              <div style={rowUI.note}>Get a push (and an app-icon badge) when someone posts to the Trash Talk thread. iPhone: add TripClubhouse to your Home Screen first.</div>
               {pushErr && <div style={rowUI.err}>{pushErr}</div>}
             </>
           ) : (
-            <div style={rowUI.note}>Push notifications aren’t available on this browser. On iPhone, add Trip Clubhouse to your Home Screen and open it from there to enable them.</div>
+            <div style={rowUI.note}>Push notifications aren’t available on this browser. On iPhone, add TripClubhouse to your Home Screen and open it from there to enable them.</div>
           )}
         </Disclosure>
 

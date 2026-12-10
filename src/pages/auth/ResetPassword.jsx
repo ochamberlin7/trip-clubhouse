@@ -57,7 +57,7 @@ export default function ResetPassword() {
     <div className="auth-page">
       <div className="auth-card">
         <div>
-          <p className="auth-brand">Trip Clubhouse</p>
+          <p className="auth-brand">TripClubhouse</p>
           <h2>Set New Password</h2>
         </div>
 
