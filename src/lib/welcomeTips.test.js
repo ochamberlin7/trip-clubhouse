@@ -19,18 +19,15 @@ test('detectPlatform: phones and browsers', () => {
   assert.equal(detectPlatform(SAFARI, { standalone: true }), 'standalone')
 })
 
-test('welcomeCards: Home Screen card only where it can help', () => {
-  assert.deepEqual(welcomeCards('ios'), ['home', 'join', 'start', 'invite'])
-  assert.deepEqual(welcomeCards('android'), ['home', 'join', 'start', 'invite'])
-  assert.deepEqual(welcomeCards('ios-inapp'), ['home', 'join', 'start', 'invite'])
-  assert.deepEqual(welcomeCards('standalone'), ['join', 'start', 'invite'])
-  assert.deepEqual(welcomeCards('other'), ['join', 'start', 'invite'])
+test('welcomeCards: always all four, Home Screen card first', () => {
+  assert.deepEqual(welcomeCards(), ['home', 'join', 'start', 'invite'])
 })
 
-test('defaultPhoneTab', () => {
-  assert.equal(defaultPhoneTab('android'), 'android')
-  assert.equal(defaultPhoneTab('ios'), 'ios')
-  assert.equal(defaultPhoneTab('ios-inapp'), 'ios')
+test('defaultPhoneTab: from the user agent', () => {
+  assert.equal(defaultPhoneTab(ANDROID), 'android')
+  assert.equal(defaultPhoneTab(SAFARI), 'ios')
+  assert.equal(defaultPhoneTab(CHROME_IOS), 'ios')
+  assert.equal(defaultPhoneTab(MAC), 'ios')
 })
 
 test('shouldShowWelcome: new accounts that have not seen it', () => {

@@ -36,6 +36,7 @@ import { HOME_CARD, HOME_CARD_HEADER, HOME_CARD_LABEL, HOME_CARD_TAIL } from '..
 import { buildWeatherLocations, defaultWeatherIndex } from '../../lib/weatherLocations'
 import { FEATURES } from '../../lib/features'
 import Icon from '../../components/ui/Icon'
+import WelcomeTips from '../../components/WelcomeTips'
 import { weatherIcon } from '../../components/ui/iconPaths'
 
 // ── Helpers ──────────────────────────────────────────────────────
@@ -917,7 +918,9 @@ export default function TripDashboard() {
   const [activeTab, setActiveTab] = useState('dashboard')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [drawerPage, setDrawerPage] = useState(null) // deep-link target when opening the drawer
-  const openMenuPage = (pageId) => { setDrawerPage(pageId); setDrawerOpen(true) }
+  // 'tips' opens the welcome tips over the page (they replaced the old App info page).
+  const [tipsOpen, setTipsOpen] = useState(false)
+  const openMenuPage = (pageId) => { if (pageId === 'tips') { setTipsOpen(true); return } setDrawerPage(pageId); setDrawerOpen(true) }
 
   // Every tab shares one scroll area (.dashboard-scroll), so a new tab would open
   // at the old tab's scroll position. Start each tab, and each trip, at the top.
@@ -1316,11 +1319,13 @@ export default function TripDashboard() {
           and (when shown) the live-score banner. */}
       <FeedbackButton tripId={trip.id} tripName={trip.name} userId={user?.id} />
 
+      {tipsOpen && <WelcomeTips onClose={() => setTipsOpen(false)} onStartTrip={() => { setTipsOpen(false); navigate('/onboarding/trip') }} />}
       {/* Slide-out menu drawer (opened by the MENU tab) */}
       <MenuDrawer
         key={`drawer-${trip.id}`}
         open={drawerOpen}
         initialPage={drawerPage}
+        onOpenTips={() => setTipsOpen(true)}
         onClose={() => { setDrawerOpen(false); setDrawerPage(null) }}
         tripId={trip.id}
         groupId={trip.group_id}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
@@ -16,6 +16,8 @@ import { getTripPhase } from '../../lib/scoring'
 import { inviteTokenFrom } from '../../lib/inviteMatch'
 import { useTopColor } from '../../lib/useTopColor'
 import WelcomeTips from '../../components/WelcomeTips'
+import VideoDialog from '../../components/ui/VideoDialog'
+import { version as APP_VERSION } from '../../../package.json'
 import { shouldShowWelcome, WELCOME_SEEN_KEY } from '../../lib/welcomeTips'
 
 // Player home page ("your clubhouse"): the next trip's countdown, quick actions,
@@ -169,6 +171,8 @@ export default function HomePage() {
   const location = useLocation()
   // Welcome tips: once for a new account (saved in its auth metadata so a new phone
   // doesn't bring them back), or on request from Profile > Show welcome tips.
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const closeAbout = useCallback(() => setAboutOpen(false), [])
   const [welcomeOpen, setWelcomeOpen] = useState(() => !!location.state?.welcome || shouldShowWelcome(user))
   useEffect(() => {
     if (!welcomeOpen || user?.user_metadata?.[WELCOME_SEEN_KEY]) return
@@ -375,7 +379,10 @@ export default function HomePage() {
             Deleted trips ({deleted.length})
           </button>
         )}
-        <LegalLinks onTips={() => setWelcomeOpen(true)} />
+        <LegalLinks onTips={() => setWelcomeOpen(true)} onAbout={() => setAboutOpen(true)} />
+        <div style={{ textAlign: 'center', fontSize: 12, color: 'var(--slate)', paddingBottom: 8 }}>
+          Version {APP_VERSION.replace(/\.0$/, '')} · © 2026 TripClubhouse
+        </div>
       </div>
 
       {notice && createPortal(
@@ -430,6 +437,8 @@ export default function HomePage() {
       )}
 
       {joining && <JoinTripModal onClose={() => setJoining(false)} onJoin={token => { setJoining(false); navigate(`/join/${token}`) }} />}
+      <VideoDialog open={aboutOpen} onClose={closeAbout}
+        src="/demo/trip-clubhouse-demo.mp4" poster="/demo/trip-clubhouse-demo.jpg" title="TripClubhouse demo video" />
       {welcomeOpen && <WelcomeTips onClose={closeWelcome} onStartTrip={() => { setWelcomeOpen(false); navigate('/onboarding/trip') }} />}
     </div>
   )

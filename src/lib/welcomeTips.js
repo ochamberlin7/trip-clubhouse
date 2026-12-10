@@ -8,11 +8,11 @@ export const WELCOME_TIPS_SINCE = '2026-12-10T00:00:00Z'
 export const WELCOME_SEEN_KEY = 'welcome_tips_seen'
 
 // Which phone and browser we're on, for card 1 (Add to Home Screen).
-//   standalone  already opened from the Home Screen: card 1 is dropped
+//   standalone  already opened from the Home Screen
 //   ios         Safari on iPhone or iPad: Share > Add to Home Screen
 //   ios-inapp   another browser on iPhone (Chrome, Gmail, Instagram…): send them to Safari
 //   android     Chrome on Android: menu > Install app
-//   other       a computer: card 1 is dropped
+//   other       a computer
 export function detectPlatform(userAgent = '', { standalone = false, maxTouchPoints = 0 } = {}) {
   if (standalone) return 'standalone'
   const ua = String(userAgent)
@@ -26,15 +26,16 @@ export function detectPlatform(userAgent = '', { standalone = false, maxTouchPoi
   return 'other'
 }
 
-// The cards to show, in order.
-export function welcomeCards(platform) {
-  const cards = ['join', 'start', 'invite']
-  return platform === 'standalone' || platform === 'other' ? cards : ['home', ...cards]
+// The cards to show, in order. The Home Screen card is always there, even when the app
+// is already on the Home Screen, so the steps are at hand to show someone else.
+export function welcomeCards() {
+  return ['home', 'join', 'start', 'invite']
 }
 
-// Card 1 opens on the tab for this phone.
-export function defaultPhoneTab(platform) {
-  return platform === 'android' ? 'android' : 'ios'
+// Card 1 opens on the tab for this phone (from the user agent, so it holds when the
+// app is opened from the Home Screen too).
+export function defaultPhoneTab(userAgent = '') {
+  return /Android/.test(String(userAgent)) ? 'android' : 'ios'
 }
 
 // Show automatically only for accounts made since the tips shipped that haven't seen them.

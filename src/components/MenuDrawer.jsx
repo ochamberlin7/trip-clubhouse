@@ -161,22 +161,12 @@ const MENU_ITEMS = [
 ]
 
 // Commissioner-only item, rendered at the top of the drawer when isCommissioner.
-// App Info is not a menu row — it lives in the drawer's footer links
-// ("App info · Install guide"), which open the same 'app-info' page.
+// Tips (the welcome tips, with the Home Screen steps) is not a menu row: it is the
+// first link in the drawer's footer and opens over the page (onOpenTips).
 
 const COMMISSIONER_ITEM = { id: 'commissioner', label: 'Commissioner tools', sub: 'Dates, teams, allowance, invites, purse', iconName: 'sliders' }
 
 // ── small building blocks ─────────────────────────────────────────
-function Chevron({ open }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--slate)" strokeWidth="2"
-      strokeLinecap="round" strokeLinejoin="round"
-      style={{ transition: 'transform 0.2s', transform: open ? 'rotate(90deg)' : 'none' }}>
-      <polyline points="9 18 15 12 9 6" />
-    </svg>
-  )
-}
-
 // Plain right chevron at the end of a drawer row.
 function RowChevron() {
   return (
@@ -225,31 +215,6 @@ function RuleList({ rules }) {
       <span style={s.dot} /><span>{r}</span>
     </div>
   ))
-}
-
-function Expandable({ title, sub, steps }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div>
-      <button style={s.toggleRow} onClick={() => setOpen(o => !o)}>
-        <div>
-          <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink)' }}>{title}</div>
-          <div style={{ fontSize: '11px', color: 'var(--slate)', marginTop: '1px' }}>{sub}</div>
-        </div>
-        <Chevron open={open} />
-      </button>
-      {open && (
-        <div>
-          {steps.map((step, i) => (
-            <div key={i} style={{ ...s.stepRow, ...(i === steps.length - 1 ? { borderBottom: 'none' } : null) }}>
-              <span style={s.stepNum}>{i + 1}</span>
-              <span style={s.stepText}>{step}</span>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
 }
 
 // ── secondary pages ───────────────────────────────────────────────
@@ -2241,51 +2206,6 @@ function ArchivesPage({ data }) {
   ))
 }
 
-function AppInfoPage() {
-  return (
-    <>
-      <Card title="Add to Home Screen">
-        <div style={s.introText}>Install TripClubhouse on your home screen for the best experience.</div>
-        <Expandable title="iPhone Instructions" sub="Safari · 4 steps" steps={[
-          'Open this page in Safari',
-          'Tap the Share button (box with arrow) at the bottom of the screen',
-          'Scroll down and tap "Add to Home Screen"',
-          'Tap Add. The app icon will appear on your home screen',
-        ]} />
-        <Expandable title="Android Instructions" sub="Chrome · 3 steps" steps={[
-          'Open this page in Chrome',
-          'Tap the three-dot menu (⋮) at the top right',
-          'Tap "Add to Home Screen" and confirm',
-        ]} />
-      </Card>
-
-      <Card title="Troubleshooting">
-        <div style={s.introText}>If something looks wrong, clearing your cache usually fixes it.</div>
-        <Expandable title="Clear Safari Cache" sub="iPhone · 4 steps" steps={[
-          'Open the Settings app',
-          'Scroll down and tap "Safari"',
-          'Tap "Clear History and Website Data"',
-          'Confirm, then reopen TripClubhouse',
-        ]} />
-        <Expandable title="Clear Chrome Cache" sub="Android · 3 steps" steps={[
-          'In Chrome, tap the three-dot menu (⋮)',
-          'Go to Settings → Privacy → Clear browsing data',
-          'Select "Cached images and files" and tap Clear',
-        ]} />
-      </Card>
-
-      <Card title="About">
-        <InfoRow label="App" value="TripClubhouse" />
-        <InfoRow label="Built by" value="Owen Chamberlin" />
-        <InfoRow label="Version" value="v2026.1" last />
-        <div style={{ fontSize: '12px', color: 'var(--slate)', textAlign: 'center', marginTop: '12px' }}>
-          © 2026 TripClubhouse. All rights reserved.
-        </div>
-      </Card>
-    </>
-  )
-}
-
 // ── Trip switcher ─────────────────────────────────────────────────
 const MD_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 function mdTodayIso() {
@@ -2580,7 +2500,7 @@ function LeaveTripAction({ tripId, tripName, groupId, userId, isCommissioner, ro
 export default function MenuDrawer({
   open, onClose,
   tripId, groupId, groupName, tripName, tripStartDate, tripEndDate,
-  inviteToken, isCommissioner, readOnly = false, rosterLocked = true, currentUserId, handicapAllowance, tournamentFormat, tournamentOn = true, bonusGames, purseAmount, showPurseOnHome, onTripUpdate, onRoundsChanged, onTeamsChanged, initialPage = null,
+  inviteToken, isCommissioner, readOnly = false, rosterLocked = true, currentUserId, handicapAllowance, tournamentFormat, tournamentOn = true, bonusGames, purseAmount, showPurseOnHome, onTripUpdate, onRoundsChanged, onTeamsChanged, onOpenTips, initialPage = null,
 }) {
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -2610,8 +2530,7 @@ export default function MenuDrawer({
   const [editStay, setEditStay] = useState(null) // stay row (edit) or { __new } (add)
   const [savingStay, setSavingStay] = useState(false)
 
-  // On open, jump to the requested deep-link page (e.g. 'app-info' from the
-  // Getting Started tip) or the drawer root; reset to root whenever it closes.
+  // On open, jump to the requested deep-link page or the drawer root; reset to root whenever it closes.
   useEffect(() => { setPage(open ? (initialPage ?? null) : null) }, [open, initialPage])
 
   // Mobile swipe-back / browser back should close the drawer instead of leaving the
@@ -3277,14 +3196,12 @@ export default function MenuDrawer({
             isCommissioner={isCommissioner} rosterLocked={rosterLocked}
             onLeft={async () => { await fetchUserGroups(); onClose(); navigate('/home') }} />
         </div>
-        {/* Footer: app name, App info and Install guide, version. */}
+        {/* Footer: app name, Tips (the welcome tips), Terms, Privacy, version. */}
         <div style={s.drawerFooter}>
           <div style={s.footerRule} />
           <div style={s.footerBrand}>TripClubhouse</div>
           <div style={s.footerLinks}>
-            <button style={s.footerLink} onClick={() => setPage('app-info')}>App info</button>
-            <span aria-hidden="true">·</span>
-            <button style={s.footerLink} onClick={() => setPage('app-info')}>Install guide</button>
+            <button style={s.footerLink} onClick={() => onOpenTips?.()}>Tips</button>
             <span aria-hidden="true">·</span>
             <button style={s.footerLink} onClick={() => { onClose(); navigate('/terms') }}>Terms</button>
             <span aria-hidden="true">·</span>
@@ -3392,11 +3309,6 @@ export default function MenuDrawer({
       {page === 'archives' && (
         <SecondaryPage context={groupName} title="Archives" onBack={backToDrawer}>
           <ArchivesPage data={archivesData} />
-        </SecondaryPage>
-      )}
-      {page === 'app-info' && (
-        <SecondaryPage context="TripClubhouse" title="App info" onBack={backToDrawer}>
-          <AppInfoPage />
         </SecondaryPage>
       )}
       {page === 'support' && (

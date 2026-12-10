@@ -260,7 +260,7 @@ export default function GettingStartedCard({ trip, rounds = [], userId, isCommis
       optOut={optOut}
       onToggleOptOut={setOptOut}
       onNavigate={navigateTo}
-      onHomeScreen={() => { dismiss(); onOpenMenuPage?.('app-info') }}
+      onHomeScreen={() => { dismiss(); onOpenMenuPage?.('tips') }}
       onClose={dismiss}
     />
   )
