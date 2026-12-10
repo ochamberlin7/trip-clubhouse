@@ -78,7 +78,7 @@ function CrewArt() {
 }
 
 function HomeScreenBody({ platform }) {
-  const [tab, setTab] = useState(defaultPhoneTab(platform))
+  const [tab, setTab] = useState(() => defaultPhoneTab(typeof window === 'undefined' ? '' : window.navigator.userAgent))
   const [copied, setCopied] = useState(false)
   const [canInstall, setCanInstall] = useState(!!installEvent)
 
@@ -155,7 +155,7 @@ const CARDS = {
 
 export default function WelcomeTips({ onClose, onStartTrip }) {
   const [platform] = useState(currentPlatform)
-  const keys = welcomeCards(platform)
+  const keys = welcomeCards()
   const [i, setI] = useState(0)
   const last = i === keys.length - 1
   const card = CARDS[keys[i]]
